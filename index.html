@@ -55,10 +55,19 @@
     <main id="home" class="view">
       <!-- Hero: background video with the big headline -->
       <section class="shot hero">
-        <video class="px" poster="images/hero.jpg" autoplay muted loop playsinline preload="auto">
-          <source src="videos/hero.webm" type="video/webm" />
-          <source src="videos/hero.mp4" type="video/mp4" />
-        </video>
+        <video class="px" poster="images/hero.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <script>
+          /* the video files are added here so phones can get a much smaller copy (0.6 MB instead of 6 MB) */
+          (function (video) {
+            var name = matchMedia("(max-width: 700px)").matches ? "hero-m" : "hero";
+            [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(function (f) {
+              var source = document.createElement("source");
+              source.src = "videos/" + name + "." + f[0];
+              source.type = f[1];
+              video.appendChild(source);
+            });
+          })(document.currentScript.previousElementSibling);
+        </script>
         <button type="button" class="vctl mono" id="vtoggle">Pause video</button>
         <div>
           <p class="mono">+ Home</p>
@@ -2750,7 +2759,7 @@
       </p>
     </footer>
     <!-- ============ SCRIPTS: order matters, see the top of js/main.js ============ -->
-    <a id="sq" class="btn y" href="#contact">Get a quote</a>
+    <a id="sq" class="btn y gone" href="#contact">Get a quote</a>
     <button id="totop" aria-label="Back to top" hidden>↑</button>
     <script src="js/helpers.js"></script>
     <script src="js/articles.js"></script>

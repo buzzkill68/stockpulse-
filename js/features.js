@@ -79,7 +79,15 @@
   const toTop = $('#totop'), quoteBtn = $('#sq');
   addEventListener('scroll', () => { toTop.hidden = scrollY < 700; }, { passive: true });
   toTop.onclick = () => scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
-  new IntersectionObserver(([entry]) => quoteBtn.classList.toggle('gone', entry.isIntersecting)).observe($('#contact'));
+  // shown after the first screen, hidden while a quote form, quote banner or the footer is on screen
+  const nearby = new Set();
+  const showQuote = () => quoteBtn.classList.toggle('gone', scrollY < 500 || nearby.size > 0);
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? nearby.add(e.target) : nearby.delete(e.target)));
+    showQuote();
+  });
+  $$('#contact, .band, footer').forEach((el) => watcher.observe(el));
+  addEventListener('scroll', showQuote, { passive: true });
   quoteBtn.onclick = (e) => {
     e.preventDefault();
     if (location.hash === '#contact') $('#contact').scrollIntoView();   // already on that address: just scroll
