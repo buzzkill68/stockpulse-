@@ -1,0 +1,2343 @@
+/* =============================================================================
+   style.annotated.css  -  STUDY COPY of css/style.css
+   -----------------------------------------------------------------------------
+   Identical CSS to css/style.css, but EVERY rule has a plain-English note above
+   it explaining what it does. The website does not use this file; it is only for
+   reading and learning. Notes are written for people new to CSS.
+   ============================================================================= */
+
+/* 1. DESIGN TOKENS: the colours used everywhere. Light mode here, dark mode just below. */
+/* COLOUR VARIABLES. ":root" is the top of the page (the html tag). Names starting with
+   -- are our own variables: --bg page background, --alt slightly darker panels, --ink
+   text colour, --line borders, --y the yellow accent. Used later as var(--y). The two
+   padding lines add space for a phone's notch (env gives 0 on normal screens). ALSO:
+   ADMIN AND CHART COLOURS. More variables: green, amber and red for status, the card
+   colour, the admin page background, secondary text, chart gridlines and axis, and the
+   two chart series colours (blue --s1 and orange --s2). */
+:root {
+  --bg: #f2f2f2;
+  --alt: #e0e0e0;
+  --ink: #242424;
+  --line: #cfcfcf;
+  --y: #ffdb5c;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --good: #0aac23;
+  --warn: #fbb315;
+  --crit: #dc3c3d;
+  --bad: #b42318;
+  --card: #fff;
+  --pg: #f2f2f2;
+  --ink2: #666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --s1: #257de0;
+  --s2: #f47230;
+  --okt: #006c10;
+}
+@media (prefers-color-scheme: dark) {
+  /*  DARK MODE. When the person's device is set to dark, these same variable names get
+     dark values, so everything that uses var(--bg) etc. turns dark with no other change.
+     color-scheme: dark also darkens scrollbars and default form controls. ALSO: The dark
+     mode versions of those variables. */
+  :root {
+    color-scheme: dark;
+    --bg: #181818;
+    --alt: #232323;
+    --ink: #eee;
+    --line: #3a3a3a;
+    --bad: #f28b82;
+    --card: #191919;
+    --pg: #101010;
+    --ink2: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --s1: #338ced;
+    --s2: #e76624;
+    --okt: #53c556;
+  }
+}
+/* 2. BASICS: page, text, links and headings */
+/* The whole page scrolls smoothly when you click a link such as #services.
+   scroll-padding-top leaves 70px free so the sticky header does not cover the section
+   you jump to. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(70px + env(safe-area-inset-top, 0px));
+}
+/* "*" means every element, :before and :after are the extra decorative boxes.
+   border-box makes a box's width include its padding and border, which makes layouts
+   predictable. */
+*,
+:before,
+:after {
+  box-sizing: border-box;
+}
+/* Page defaults: no outer margin, background and text from the variables, and the base
+   font: 16px size, 1.45 line height, Instrument Sans (falls back to the system font,
+   then any sans-serif). */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.45 "Instrument Sans",
+    system-ui,
+    sans-serif;
+}
+/* An invisible strip fixed to the very top of the window, exactly as tall as the phone
+   notch, filled with the page colour. It stops content showing behind the notch. On
+   normal screens its height is 0. */
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 9;
+}
+/* Links take the colour of the surrounding text and have no underline (underlines are
+   added only where we want them). */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+/* Shared heading style: medium weight, slightly tight letters (negative
+   letter-spacing), tight line height, 16px space below. */
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin: 0 0 16px;
+}
+/* Main heading size. clamp(min, ideal, max): 6vw means 6% of the window width, but
+   never smaller than 2.5rem or bigger than 4.8rem, so it scales with the screen. */
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+}
+/* Sub heading size, same clamp idea. */
+h2 {
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+}
+/* Small uppercase label style (used for tags like "OVERVIEW"): DM Mono font at 13px,
+   forced to capital letters. */
+.mono {
+  font:
+    13px "DM Mono",
+    monospace;
+  text-transform: uppercase;
+}
+/* 3. HEADER and the full-screen MENU */
+/* THE HEADER. position: sticky keeps it at the top while scrolling. z-index 8 puts it
+   above the page. Fixed 70px height. display: grid with three columns (1fr auto 1fr)
+   puts the logo left, the middle item centred and the links right. align-items: center
+   centres vertically. ALSO: The header animates when it moves (0.35 seconds). */
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 8;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  height: 70px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 24px;
+  transition: transform 0.35s ease;
+}
+/* Logo text: bold-ish, bigger, uppercase. */
+.logo {
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+/* The links inside the header: flex puts them in a row, gap is the space between them,
+   justify-self: end pushes them to the right. */
+header nav {
+  justify-self: end;
+  display: flex;
+  gap: 20px;
+}
+/* Each header link gets an underline drawn as a 1px bottom border. */
+header nav a {
+  border-bottom: 1px solid;
+}
+/* The menu (hamburger) button. Strips the default button look: no background, no
+   border, padding makes it easier to tap, pointer cursor, and colour copied from the
+   text so it works in dark mode. */
+#burger {
+  background: none;
+  border: 0;
+  padding: 12px;
+  cursor: pointer;
+  color: inherit;
+}
+/* Each of the three bars inside the hamburger: a 26px wide, 2px tall block.
+   background: currentColor means "same colour as the text". margin 5px gives the gaps
+   between bars. */
+#burger i {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: currentColor;
+  margin: 5px 0;
+}
+/* When the menu is open (the page body has class "open"), hide the 2nd and 3rd bars,
+   leaving one bar. The "i + i" means an i directly after another i. */
+.open #burger i + i {
+  display: none;
+}
+/* THE FULL SCREEN MENU. Hidden by default (display: none). position: fixed with inset
+   sets it to cover the screen below the header (70px from the top, 0 elsewhere).
+   z-index 7 sits just under the header. overflow: auto lets it scroll if the content
+   is tall. Big padding keeps text away from the edges. */
+#menu {
+  display: none;
+  position: fixed;
+  inset: calc(70px + env(safe-area-inset-top, 0px)) 0 0;
+  background: var(--alt);
+  z-index: 7;
+  overflow: auto;
+  padding: 8vh 7vw;
+}
+/* When the body has the class "open" (JS adds it when you press the hamburger), the
+   menu is shown. */
+.open #menu {
+  display: block;
+}
+/* A responsive column grid. auto-fit with minmax(200px, 1fr) means: make as many
+   columns as fit, each at least 200px wide, sharing the leftover space equally. On a
+   phone you get one column, on desktop several. */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+}
+/* The big menu links: large text, each on its own line (display: block), roomy line
+   height. */
+#menu .big {
+  font-size: 2.3rem;
+  display: block;
+  line-height: 1.3;
+}
+/* Hovering a big menu link fades it to 45% opacity. */
+#menu .big:hover {
+  opacity: 0.45;
+}
+/* 4. BUTTONS */
+/* BASE BUTTON. Dark grey background, white text, no border, 12px by 22px padding,
+   pointer cursor. The font shorthand sets weight 500, size 0.95rem and the family in
+   one line. */
+.btn {
+  display: inline-block;
+  border: 0;
+  background: #222;
+  color: #fff;
+  font:
+    500 0.95rem "Instrument Sans",
+    sans-serif;
+  padding: 12px 22px;
+  cursor: pointer;
+}
+/* The yellow button modifier: yellow background and dark text. Used as class="btn y". */
+.y {
+  background: var(--y);
+  color: #222;
+}
+/* Keyboard focus ring. :focus-visible only shows when someone tabs to an element with
+   the keyboard (not on mouse clicks): a 3px yellow outline pushed 2px away from the
+   element. */
+:focus-visible {
+  outline: 3px solid var(--y);
+  outline-offset: 2px;
+}
+/* 5. HOME PAGE sections: photo blocks, panels, newsroom strip, closing photo */
+/* HOME PAGE PHOTO BLOCK. A dark box (position: relative so things inside can be placed
+   against it), white text, overflow: hidden crops anything sticking out. display: flex
+   with column direction and justify-content: flex-end pushes the text to the bottom of
+   the block. */
+.shot {
+  position: relative;
+  background: #171a1c;
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px 24px;
+}
+/* The photo or video inside a block: position absolute with inset 0 stretches it over
+   the whole block, width and height 100%, object-fit: cover crops instead of
+   squashing, and opacity 0.4 dims it so white text is readable. */
+.shot > video,
+.shot > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+}
+/* The text container inside the block is placed above the dimmed photo (position:
+   relative lifts it above the absolute image). */
+.shot > div {
+  position: relative;
+}
+/* The first home block is at least 80% of the screen height. vh means 1% of the window
+   height. */
+.hero {
+  min-height: 80vh;
+}
+/* The row under the hero headline: flex that wraps on small screens, items spread
+   apart (space-between) and aligned to the bottom, 24px gap, a faint white line on top
+   (#fff5 is white at about 33% opacity) and 60px of space above the content. */
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  border-top: 1px solid #fff5;
+  padding-top: 60px;
+}
+/* The paragraph in that row is limited to 260px wide, a bit larger text, no margin. */
+.split > p {
+  max-width: 260px;
+  font-size: 1.3rem;
+  margin: 0;
+}
+/* General padding helper: 60px top and bottom, 24px sides. */
+.pad {
+  padding: 60px 24px;
+}
+/* The "what we do" text block is pushed to the right (margin-left: auto) and limited
+   to 760px wide. */
+.what {
+  margin-left: auto;
+  max-width: 760px;
+}
+/* The columns inside it get 50px above and 40px below, with no gaps. */
+.what .cols {
+  margin: 50px 0 40px;
+  gap: 0;
+}
+/* Each column has a thin vertical line on its left and 18px of side padding. */
+.what .cols div {
+  border-left: 1px solid var(--line);
+  padding: 0 18px;
+}
+/* The three-photo strip: a grid that auto-fits columns of at least 300px
+   (min(300px,100%) stops it overflowing on very narrow screens). */
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+/* Each panel in that strip is at least 520px tall with its text vertically centred and
+   40px padding. */
+.panels .shot {
+  min-height: 520px;
+  justify-content: center;
+  padding: 40px;
+}
+/* The photos in the panels will fade smoothly (0.5 seconds) when the opacity changes. */
+.panels img {
+  transition: opacity 0.5s;
+}
+/* When you hover over a panel its photo brightens from 40% to 65%. */
+.panels .shot:hover img {
+  opacity: 0.65;
+}
+/* The numbered circles (1, 2, 3): a 40px square turned into a circle with
+   border-radius 50%, a dashed white border, the number centred using inline-grid and
+   place-items: center. */
+.num {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px dashed #fff8;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+/* The "how it works" block is at least 620px tall, with its content spread top to
+   bottom and an 80px gap. */
+.how {
+  min-height: 620px;
+  justify-content: space-between;
+  gap: 80px;
+}
+/* Limits the heading in that block to 600px so lines do not get too long. */
+.how h2 {
+  max-width: 600px;
+}
+/* The horizontal photo strip. flex puts photos in a row, overflow-x: auto allows
+   sideways scrolling, scroll-snap-type makes each photo click into place when you stop
+   scrolling. ALSO: The photo strip shows a grab hand cursor to hint you can drag it. */
+.rail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  cursor: grab;
+}
+/* Each photo card is exactly 360px wide (or 82% of the strip on small screens,
+   whichever is smaller), has no margin, and snaps to the start edge when you stop
+   scrolling. */
+.rail figure {
+  flex: 0 0 min(360px, 82%);
+  scroll-snap-align: start;
+}
+/* Photos in the strip: full width of their card, 420px tall, cropped to fit, rounded
+   8px corners, grey placeholder colour while loading, display: block removes a small
+   gap under images. */
+.rail img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--alt);
+  display: block;
+}
+/* THE CLOSING IMAGE BLOCK. Black background, white text. container-type: inline-size
+   turns it into a "container" so children can use cqw units (1cqw = 1% of this block's
+   width). line-height tight. ALSO: The closing block crops anything outside it. */
+.closer {
+  position: relative;
+  background: #000;
+  color: #fff;
+  container-type: inline-size;
+  line-height: 1.05;
+  overflow: hidden;
+}
+/* The image inside is full width with a fixed 16:9 shape, cropped to fit. ALSO: Its
+   image is marked will-change because JS moves it. */
+.closer img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+/* A dark overlay (50% black) drawn over the image using the :after pseudo-element. It
+   covers the whole block so the text is readable. */
+.closer:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+/* Three pieces of text (small label, big headline, glass button) share the same
+   placement trick: absolutely positioned, left 50% then pulled back by half their own
+   width with translateX(-50%) so they are centred, centred text, no wrapping. z-index
+   1 puts them above the dark overlay. */
+.closer .lab,
+.closer h1,
+.closer .gh {
+  z-index: 1;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+/* The small label: 24% from the top, font size is 1.1% of the block width but at least
+   10px. */
+.closer .lab {
+  top: 24%;
+  font-size: max(10px, 1.1cqw);
+}
+/* The big headline: 29% from the top, lighter weight, size is 6.6% of the block width
+   (at least 26px) so it grows with the image. */
+.closer h1 {
+  top: 29%;
+  font-weight: 400;
+  font-size: max(26px, 6.6cqw);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+/* The glass button: 55.5% from the top, 20% white background with a slight blur
+   (backdrop-filter) behind it, padding in em so it scales with its text. */
+.closer .gh {
+  top: 55.5%;
+  background: #fff3;
+  backdrop-filter: blur(2px);
+  padding: 0.9em 1.6em;
+  font-size: max(12px, 1.2cqw);
+}
+/* Glass button gets a bit whiter when hovered. */
+.closer .gh:hover {
+  background: #fff5;
+}
+@media (max-width: 600px) {
+  /*  PHONE VERSION (screens 600px wide or less): the closing image becomes 440px tall and
+     is cropped around a point 30% from the left, so the important part stays visible. */
+  .closer img {
+    height: 440px;
+    object-position: 30% 50%;
+  }
+  /*  On phones the label moves a little higher (22%). */
+  .closer .lab {
+    top: 22%;
+  }
+  /*  On phones the headline sits at 28% and uses a fixed 2.4rem size, since the width
+     based size would be too small. */
+  .closer h1 {
+    top: 28%;
+    font-size: 2.4rem;
+  }
+  /*  On phones the button moves down to 62%. */
+  .closer .gh {
+    top: 62%;
+  }
+}
+/* newsroom */
+/* NEWSROOM. The title row: flex with the title on the left and a link on the right,
+   wraps on small screens. */
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+/* A news card (a figure tag) has no default margin. */
+.card {
+  margin: 0;
+}
+/* The whole card is one big link (display: block). */
+.card a {
+  display: block;
+}
+/* Space of 10px between the photo and the caption. */
+.card figcaption {
+  padding-top: 10px;
+}
+/* Paragraphs in the caption have a tiny bottom margin. */
+.card figcaption p {
+  margin: 0 0 4px;
+}
+/* Hovering a card underlines its title (.t). */
+.card a:hover .t {
+  text-decoration: underline;
+}
+/* The card grid: auto-fit columns of at least 260px, 24px between rows and 16px
+   between columns. */
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 24px 16px;
+}
+/* Card photos: full width, a 3:2 shape (aspect-ratio), cropped to fit, rounded
+   corners. */
+.grid3 img {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  background: var(--alt);
+}
+/* THE ARTICLE PAGE. A centred column (margin: auto) up to 1080px wide with padding. */
+.art-wrap {
+  max-width: 1080px;
+  margin: auto;
+  padding: 40px 24px 60px;
+}
+/* The "Back to newsroom" link: inline block with a bottom border underline. */
+.back {
+  display: inline-block;
+  margin-bottom: 28px;
+  border-bottom: 1px solid;
+}
+/* The article details row (date, read time): flex that wraps, 10px gap, 16px below,
+   slightly faded (75%), items vertically centred. */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 16px;
+  opacity: 0.75;
+  align-items: center;
+}
+/* The article headline is larger, lighter weight and limited to 900px wide. */
+.art-wrap h1 {
+  max-width: 900px;
+  font-size: clamp(2.2rem, 5.2vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+/* The intro paragraph under the headline: larger text, relaxed line height, limited to
+   760px. */
+.lede {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  max-width: 760px;
+  margin: 0 0 36px;
+}
+/* The wide photo at the top: full width, a cinema 21:9 shape, cropped to fit. */
+.art-hero {
+  width: 100%;
+  aspect-ratio: 21/9;
+  object-fit: cover;
+  display: block;
+  background: var(--alt);
+}
+/* The article body is a two column grid: 210px for the contents list, and a text
+   column of up to 680px. 64px gap, centred, 56px below the photo. */
+.art-body {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 680px);
+  gap: 64px;
+  justify-content: center;
+  margin-top: 56px;
+}
+/* The contents list ("In this article") sticks 96px from the top while you scroll.
+   align-self: start stops it stretching to the full height, otherwise sticky would not
+   work. */
+.toc {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  display: grid;
+  gap: 2px;
+}
+/* The small heading above the contents list. */
+.toc p {
+  margin: 0 0 10px;
+}
+/* Each contents entry is a button reset to plain text (all: unset removes every
+   default style). Then pointer cursor, padding, and a 2px grey line on the left. */
+.toc button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  padding: 8px 0 8px 14px;
+  border-left: 2px solid var(--line);
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+/* Hovering or the current entry (.on) turns its left line dark. */
+.toc button:hover,
+.toc button.on {
+  border-left-color: var(--ink);
+}
+/* The current entry is also bold. */
+.toc button.on {
+  font-weight: 600;
+}
+/* Keyboard focus ring for the contents entries. */
+.toc button:focus-visible {
+  outline: 3px solid var(--y);
+}
+/* Section headings inside the article text: 1.8rem, big space above (2.2em, relative
+   to the text size), scroll-margin-top leaves room for the sticky header when you jump
+   to it. */
+.prose h2 {
+  font-size: 1.8rem;
+  margin: 2.2em 0 0.5em;
+  scroll-margin-top: 96px;
+}
+/* The first heading in the article has no space above. */
+.prose h2:first-child {
+  margin-top: 0;
+}
+/* Article paragraphs: a bit larger text, 1.75 line height for easy reading, space
+   below. */
+.prose p {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  margin: 0 0 1.1em;
+}
+/* Bullet lists in the article: indent, space below, same text size. */
+.prose ul {
+  padding-left: 1.2em;
+  margin: 0 0 1.4em;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+/* Gaps between bullet points. */
+.prose li {
+  margin: 0.4em 0;
+}
+/* Pull quotes: big text with a 4px yellow bar on the left. */
+.prose blockquote {
+  margin: 2em 0;
+  padding: 4px 0 4px 24px;
+  border-left: 4px solid var(--y);
+  font-size: 1.6rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+/* The "Key takeaways" box: grey background, yellow left bar, padding. */
+.take {
+  background: var(--alt);
+  border-left: 4px solid var(--y);
+  padding: 24px 28px;
+  margin: 2.4em 0 1.6em;
+}
+/* Its heading is smaller with a small margin. */
+.take h3 {
+  font-size: 1.3rem;
+  margin: 0 0 10px;
+}
+/* Its list has no outer margin and a small indent. */
+.take ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+/* Author line: faded. (Its size comes from the ".prose p" rule.) */
+.by {
+  opacity: 0.7;
+}
+/* The previous and next article area: two equal columns (1fr 1fr), a line above it. */
+.art-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 64px 0 56px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+/* Each link is a block with padding. */
+.art-nav a {
+  padding: 8px 0;
+}
+/* Their titles are larger text with slightly tight letters. */
+.art-nav .t {
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+/* Hovering underlines the title. */
+.art-nav a:hover .t {
+  text-decoration: underline;
+}
+/* The "next" link is aligned to the right. */
+.art-nav .next {
+  text-align: right;
+}
+/* A black banner strip with white centred text and big padding (the call to action at
+   the bottom). */
+.band {
+  background: #050505;
+  color: #fff;
+  padding: 80px 24px;
+  text-align: center;
+}
+/* Banner heading is centred and limited to 640px wide. */
+.band h2 {
+  max-width: 640px;
+  margin: 0 auto 24px;
+}
+@media (max-width: 800px) {
+  /*  PHONE AND TABLET (800px or less): the article body becomes a single column with a
+     28px gap. */
+  .art-body {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  /*  The contents list stops being sticky and sits in the normal flow. */
+  .toc {
+    position: static;
+  }
+  /*  The top photo becomes a taller 16:10 shape. */
+  .art-hero {
+    aspect-ratio: 16/10;
+  }
+  /*  Pull quotes become slightly smaller. */
+  .prose blockquote {
+    font-size: 1.35rem;
+  }
+}
+/* The pause button over the video: placed in the top right corner with position:
+   absolute, a semi transparent black background, thin white border, blur behind it. */
+.vctl {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 8px 14px;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+}
+/* Slightly darker when hovered. */
+.vctl:hover {
+  background: rgba(0, 0, 0, 0.55);
+}
+/* scroll behaviour */
+/* THE SCROLL PROGRESS BAR. Fixed to the top edge, 3px tall, yellow. It is as wide as
+   the window but starts squashed to zero width (scaleX(0)). transform-origin: 0 50%
+   makes it grow from the left. JS sets scaleX between 0 and 1 as you scroll.
+   pointer-events: none so it never blocks clicks. */
+#prog {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--y);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 10;
+  pointer-events: none;
+}
+/* When JS adds the class "hide" (scrolling down), the header slides up out of view
+   with translateY(-100%), unless something inside it has keyboard focus. */
+header.hide:not(:focus-within) {
+  transform: translateY(-100%);
+}
+/* PARALLAX. The photo is made 30% taller than its block (130%) and shifted up 15%,
+   giving it room to move. JS slides it slowly as you scroll. will-change tells the
+   browser to prepare for animation. */
+.shot > .px {
+  inset: -15% 0;
+  height: 130%;
+  will-change: transform;
+}
+/* The hero text also moves and fades on scroll, so it is marked will-change. */
+.hero > div {
+  will-change: transform, opacity;
+}
+/* FADE UP ANIMATION. When JavaScript has loaded (the html has class "js"), items with
+   class "rise" start invisible and 32px lower. The transition lasts 0.8s. var(--d, 0s)
+   is a delay set per item in the HTML, defaulting to 0. */
+.js .rise {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.8s var(--d, 0s),
+    transform 0.8s var(--d, 0s);
+}
+/* When JS adds the class "in" as an item scrolls into view, it becomes fully visible
+   and moves to its place. */
+.js .rise.in {
+  opacity: 1;
+  transform: none;
+}
+/* The faint dashed grid pattern over the photos: covers the block, ignores the mouse,
+   and the pattern is a tiny SVG picture embedded in the CSS as a data: URL, repeated
+   every 56px. */
+.shot > .gridfx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M0 .5H56M.5 0V56' stroke='white' stroke-opacity='.07' stroke-dasharray='3 3' fill='none'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+@media (max-width: 600px) {
+  /*  On phones the grid squares are smaller (40px). */
+  .shot > .gridfx {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 .5H40M.5 0V40' stroke='white' stroke-opacity='.07' stroke-dasharray='3 3' fill='none'/%3E%3C/svg%3E");
+    background-size: 40px 40px;
+  }
+}
+/* While dragging: closed hand cursor, snapping is turned off so it moves freely, and
+   text cannot be selected. */
+.rail.drag {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+/* FORMS AND FOOTER. Text fields fill their container, use the page font, 12px padding,
+   thin border, and take the page colours. */
+input {
+  width: 100%;
+  font: inherit;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+/* Forms stack their fields vertically (a one column grid) with 10px between them. */
+form {
+  display: grid;
+  gap: 10px;
+}
+/* A form class limited to 520px wide and centred. */
+.narrow {
+  max-width: 520px;
+  margin: auto;
+}
+/* The footer: near black, white text, big padding. */
+footer {
+  background: #050505;
+  color: #fff;
+  padding: 60px 24px;
+}
+/* Each footer link is on its own line with a small gap. */
+footer a {
+  display: block;
+  margin: 4px 0;
+}
+/* 7. PAGE SWITCHING: only the <main> that matches <body data-view="..."> is displayed */
+/* PAGE SWITCHING, PART 1. Every page is a main tag with class "view", and all views
+   are hidden by default. */
+.view {
+  display: none;
+}
+/* PAGE SWITCHING, PART 2. These rules read: "if the body has data-view=home, show the
+   element with id home" and likewise for platform, login, nf (404), newsroom, article.
+   router.js changes data-view, so only one page is visible at a time. */
+[data-view="home"] #home,
+[data-view="platform"] #platform,
+[data-view="login"] #login,
+[data-view="nf"] #nf,
+[data-view="newsroom"] #newsroom,
+[data-view="article"] #article {
+  display: block;
+}
+/* The same rule for the three company pages (services, process, facilities), whose ids
+   are pgServices etc. */
+[data-view="services"] #pgServices,
+[data-view="process"] #pgProcess,
+[data-view="facilities"] #pgFacilities {
+  display: block;
+}
+/* A wrapper that lets a wide table scroll sideways instead of breaking the layout. */
+.scroll {
+  overflow-x: auto;
+}
+/* Tables fill the width and merge cell borders (border-collapse). */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+/* Table cells: left aligned text, 12px padding, a thin line under each row. */
+th,
+td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+/* Error message text: orange red, and a minimum height so the layout does not jump
+   when a message appears. */
+.err {
+  color: #d9480f;
+  min-height: 1.2em;
+}
+@media (max-width: 600px) {
+  /*  PHONE (600px or less): less padding in the header. */
+  header {
+    padding: 0 14px;
+  }
+  /*  On phones the header quote button is hidden to save space. */
+  .quote {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /*  REDUCED MOTION. If the person's device asks for less animation, smooth scrolling is
+     turned off. */
+  html {
+    scroll-behavior: auto;
+  }
+  /*  And every transition on the site is switched off (!important beats other rules). */
+  * {
+    transition: none !important;
+  }
+}
+/* ===== admin dashboard + captcha ===== */
+/* Checkboxes and radio buttons should not be stretched to full width like text inputs. */
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+}
+/* Dropdown (select) boxes look like inputs: full width, same font, padding, border and
+   colours, square corners. */
+select {
+  width: 100%;
+  font: inherit;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 0;
+}
+/* SCREEN READER ONLY TEXT. A 1px box clipped away so it is invisible but still read
+   aloud. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* Admin links in the header (#dash) and the menu (#toDash) are hidden by default. */
+#dash,
+#toDash {
+  display: none;
+}
+/* They are shown when the body has the class "admin" (set at login). */
+body.admin #dash {
+  display: inline;
+}
+/* The menu version is shown as a block when the body has the class "admin". */
+body.admin #toDash {
+  display: block;
+}
+/* If nobody is logged in as a customer, hide the stock area and show the locked
+   message; if logged in, hide the locked message. */
+body:not(.user) #stock,
+body.user #locked {
+  display: none;
+}
+/* When the view is admin, show the admin page. */
+[data-view="admin"] #admin {
+  display: block;
+}
+/* The site footer is hidden on the admin page. */
+[data-view="admin"] footer {
+  display: none;
+}
+/* The header never slides away on the admin page. */
+[data-view="admin"] header.hide {
+  transform: none !important;
+}
+/* STATUS BADGE: a small inline flex row, a coloured dot and text, no wrapping. */
+.bd {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+/* The dot: an 18px circle (border-radius 50%) holding a tiny symbol, centred, white
+   bold text. */
+.bd i {
+  font-style: normal;
+  font-size: 0.7rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+}
+/* In stock: green dot. */
+.bd.ok i {
+  background: var(--good);
+}
+/* Low stock: amber dot with dark symbol. */
+.bd.low i {
+  background: var(--warn);
+  color: #111;
+}
+/* Out of stock: red dot. */
+.bd.out i {
+  background: var(--crit);
+}
+/* FILTER TOOLBAR above tables: flex row that wraps, items centred, small gaps. */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+/* Dropdowns inside the toolbar size to their content, at least 150px. */
+.tools select {
+  width: auto;
+  min-width: 150px;
+}
+/* Labelled fields in the toolbar can grow (flex: 1 1 220px) and are at least 220px. */
+.tools .fl {
+  margin: 0;
+  min-width: 220px;
+  flex: 1 1 220px;
+}
+/* A tighter toolbar variant with less padding. */
+.tools.tight {
+  padding: 0 0 10px;
+}
+/* Inputs in the tight toolbar can shrink and grow (flex) instead of being full width. */
+.tools.tight input {
+  flex: 1 1 160px;
+  width: auto;
+}
+/* The category dropdown #pc is at least 180px wide. */
+#pc {
+  min-width: 180px;
+}
+/* layout */
+/* ADMIN LAYOUT. The admin page has its own grey background and is at least as tall as
+   the window minus the header. */
+#admin {
+  background: var(--pg);
+  min-height: calc(100vh - 70px);
+}
+/* The admin frame is a two column grid: a 232px sidebar and the rest (minmax(0,1fr)
+   lets the content shrink properly). */
+.ad {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  align-items: start;
+}
+/* The sidebar: sticky under the header, full window height, scrolls itself if long,
+   page colour background, line on the right. */
+.side {
+  position: sticky;
+  top: calc(70px + env(safe-area-inset-top, 0px));
+  height: calc(100vh - 70px);
+  overflow: auto;
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  padding: 20px 12px;
+}
+/* The sidebar links are a vertical stack (flex column) with a 2px gap. */
+#adnav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+/* Each link is a row: icon text and label with gap, padding, a transparent 3px bar on
+   the left (so the layout does not jump when it becomes yellow) and rounded right
+   corners. */
+#adnav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-left: 3px solid transparent;
+  border-radius: 0 6px 6px 0;
+}
+/* Hover: grey background. */
+#adnav a:hover {
+  background: var(--alt);
+}
+/* The current page link: grey background, yellow left bar, bold. */
+#adnav a.on {
+  background: var(--alt);
+  border-left-color: var(--y);
+  font-weight: 600;
+}
+/* The small mono labels in the sidebar are dimmed and smaller. */
+#adnav .mono {
+  opacity: 0.5;
+  font-size: 11px;
+}
+/* The count pill (like a number badge): pushed to the right with margin-left: auto,
+   dark pill with light text, rounded fully (99px). */
+.cnt {
+  margin-left: auto;
+  background: var(--ink);
+  color: var(--bg);
+  font:
+    600 11px "DM Mono",
+    monospace;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+/* The admin content area: padding that scales with the screen (clamp), and min-width:
+   0 so wide tables cannot stretch the page. */
+.adm {
+  padding: 28px clamp(16px, 3vw, 40px) 72px;
+  min-width: 0;
+}
+/* The title row at the top of each admin screen: title on the left, search on the
+   right, wraps on small screens. */
+.adtop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+/* The admin title has no margin. */
+.adtop h2 {
+  margin: 0;
+}
+/* The subtitle line under it is faded. */
+.adtop p {
+  margin: 0 0 6px;
+  opacity: 0.65;
+}
+/* The global search box is at most 320px wide. */
+#gs {
+  width: min(320px, 100%);
+}
+@media (max-width: 900px) {
+  /*  TABLET AND PHONE (900px or less): the admin grid becomes one column. */
+  .ad {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /*  The sidebar turns into a horizontal bar under the header: auto height, no right
+     border, a line underneath, and it scrolls sideways. */
+  .side {
+    height: auto;
+    z-index: 5;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 6px 10px;
+  }
+  /*  The links lay out in a row. */
+  #adnav {
+    flex-direction: row;
+    gap: 4px;
+  }
+  /*  Each link no longer wraps text and uses a bottom bar instead of a left bar. */
+  #adnav a {
+    white-space: nowrap;
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    padding: 10px;
+  }
+  /*  The current link's bottom bar is yellow. */
+  #adnav a.on {
+    border-bottom-color: var(--y);
+  }
+  /*  The tiny labels are hidden on small screens. */
+  #adnav .mono {
+    display: none;
+  }
+}
+/* cards, grids, kpis */
+/* CARDS. The white box used for each panel: card background, thin border, 10px rounded
+   corners, padding, 16px below. min-width: 0 stops it growing wider than its grid
+   cell. */
+.cd {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+/* Cards inside a grid already have gaps, so they need no bottom margin. */
+.grid2 .cd {
+  margin-bottom: 0;
+}
+/* A "flush" card has no padding and crops its content to the rounded corners (used for
+   tables so rows touch the edges). */
+.cd.flush {
+  padding: 0;
+  overflow: hidden;
+}
+/* Card header row: title and buttons in a flex row, wraps on small screens. */
+.ch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+/* Card title: small, semi bold. */
+.ch h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* An item with flex: 1 1 auto grows to push things after it to the right. */
+.grow {
+  flex: 1 1 auto;
+}
+/* Two column layout: as many columns as fit (at least 380px each). */
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+/* Variant with two thirds and one third widths (2fr 1fr). */
+.grid2.w {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+@media (max-width: 1100px) {
+  /*  At 1100px or less, that layout collapses to a single column. */
+  .grid2.w {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* THE NUMBER TILES row: auto-fit grid, tiles at least 150px. */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+/* Exactly three equal tiles. */
+.kpis.k3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* One tile: a column with a tiny gap, left aligned, card colours and border, rounded.
+   font: inherit and color: inherit make a button tile look like normal text. */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font: inherit;
+  color: inherit;
+}
+/* Tiles that are buttons show a pointer cursor. */
+button.kpi {
+  cursor: pointer;
+}
+/* Hovering a clickable tile darkens its border. */
+button.kpi:hover {
+  border-color: var(--ink);
+}
+/* The big number in a tile. */
+.kpi strong {
+  font-size: 1.9rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+/* The small caption under the number, faded. */
+.kpi small {
+  opacity: 0.65;
+  font-size: 0.82rem;
+}
+/* The quick action row of buttons: flex, wraps, 8px gap. */
+.qa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+/* buttons */
+/* ADMIN BUTTONS. Plain buttons in the admin are dark in light mode and light in dark
+   mode (var(--ink) background with var(--bg) text). The :not() parts exclude yellow
+   and ghost buttons, which have their own colours. */
+#admin .btn:not(.y):not(.ghost) {
+  background: var(--ink);
+  color: var(--bg);
+}
+/* Ghost button: see through with a thin border. */
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+/* Ghost buttons get a darker border on hover, but not when disabled. */
+.btn.ghost:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+/* Small button: less padding, smaller text. */
+.btn.sm {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+/* Disabled buttons are faded and show a "not allowed" cursor. */
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* Link style button: no background or border, underlined text. */
+.lnk {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  text-align: left;
+}
+/* Underline helper class. */
+.u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* SEGMENTED TOGGLE: buttons joined in one rounded bordered box. */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+/* Each toggle button is plain with padding. */
+.seg button {
+  background: none;
+  border: 0;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: inherit;
+}
+/* The selected toggle (aria-pressed true) is dark with light text. */
+.seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+/* TABS: pill buttons in a wrapping row. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+/* Each tab is a rounded pill with a border. */
+.tabs button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 8px 14px;
+  border-radius: 99px;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+/* The selected tab is dark. */
+.tabs button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+/* tables */
+/* TABLES. .tb is the dashboard table class: slightly smaller text. */
+.tb {
+  font-size: 0.92rem;
+}
+/* Table headers: DM Mono, 12px, uppercase, no wrapping, grey text on the card colour. */
+.tb th {
+  font:
+    500 12px "DM Mono",
+    monospace;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink2);
+  background: var(--card);
+}
+/* Number columns (class r) are right aligned with equal width digits. */
+.tb td.r,
+.tb th.r {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* Small secondary text inside a cell sits on its own line, faded. */
+.tb small {
+  display: block;
+  opacity: 0.65;
+  font-size: 0.8rem;
+}
+/* Dropdowns in cells shrink to their content (max 260px) with small padding. */
+.tb td select {
+  width: auto;
+  max-width: 260px;
+  padding: 6px 8px;
+}
+/* Text inputs in cells (except checkboxes) have small padding. */
+.tb td input:not([type="checkbox"]) {
+  padding: 6px 8px;
+}
+/* A narrow right aligned column of 96px (used for quantity inputs). */
+.cn {
+  width: 96px;
+  text-align: right;
+}
+/* Sortable header buttons look like plain text. */
+.sortb {
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+/* No wrapping utility. */
+.nw {
+  white-space: nowrap;
+}
+/* The "no results" message: centred, padded, faded. */
+.empty {
+  text-align: center;
+  padding: 28px;
+  opacity: 0.7;
+}
+/* Chip: a small rounded tag with a border (order status etc). */
+.chip {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 2px 10px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+/* A cancelled status is faded and struck through. */
+.c-cancelled {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+/* A received status gets a darker border. */
+.c-received {
+  border-color: var(--ink);
+}
+/* PAGINATION row (page 1 of 5 and rows per page): flex, spread apart, a line on top. */
+.pg {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+/* Its dropdown is small. */
+.pg select {
+  width: auto;
+  padding: 6px 8px;
+}
+/* In cards that are not flush the pagination loses side padding so it aligns with the
+   card. */
+.cd:not(.flush) > .pg {
+  padding-left: 0;
+  padding-right: 0;
+}
+/* The summary line under a table: padded and faded. */
+.sumline {
+  padding: 0 16px 14px;
+  margin: 0;
+  opacity: 0.7;
+}
+/* The bulk action bar: grey bar with a bottom line. */
+.bulk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--alt);
+  border-bottom: 1px solid var(--line);
+}
+/* Dropdown in the bulk bar is small. */
+.bulk select {
+  width: auto;
+  padding: 6px 8px;
+}
+/* ACTIVITY LIST: no bullets, no padding. */
+.act2 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* Each item has padding and a line underneath. */
+.act2 li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+/* The last item has no line. */
+.act2 li:last-child {
+  border: 0;
+}
+/* Small text inside items sits on its own line. */
+.act2 small {
+  display: block;
+  opacity: 0.65;
+}
+/* A tighter variant with less padding. */
+.act2.tight li {
+  padding: 6px 0;
+}
+/* TAGS: removable pills in a wrapping row, no bullets. */
+.tags {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Each tag is a rounded pill with extra room on the right for its x. */
+.tags li {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px 6px 3px 12px;
+}
+/* The x button inside a tag is plain with a pointer cursor. */
+.tags .x {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  font-size: 1.1rem;
+  padding: 0 6px;
+}
+/* forms */
+/* FORM FIELD GROUP: a label above an input, with 4px between them and 10px after. */
+.fl {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+  min-width: 0;
+  align-content: start;
+}
+/* Labels: slightly smaller, medium weight. */
+.fl label {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+/* Hint text under a field: small and faded. */
+.hint {
+  opacity: 0.65;
+  font-size: 0.8rem;
+}
+/* Admin validation errors: red, small, no minimum height. */
+#admin .err {
+  color: var(--bad);
+  font-size: 0.85rem;
+  min-height: 0;
+}
+/* Error messages disappear when they are empty (:empty). */
+#admin .err:empty {
+  display: none;
+}
+/* A row of buttons: flex, wraps, small gaps, 14px above. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+/* Variant that pushes the buttons to the right edge. */
+.row.end {
+  justify-content: flex-end;
+}
+/* RADIO BAR (Receive, Dispatch, Transfer, Adjust): a grid of four equal columns in a
+   bordered box with rounded corners and no padding. position: relative so the hidden
+   radios stay inside it. */
+fieldset.seg2 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  padding: 0;
+  margin: 0 0 14px;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+/* The real radio buttons are invisible (opacity 0, 1px) but still work for the
+   keyboard. */
+.seg2 input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+/* The visible part is the span after each radio: block, centred text, padding, pointer
+   cursor. */
+.seg2 span {
+  display: block;
+  text-align: center;
+  padding: 9px 4px;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+/* When a radio is checked (:checked), the span next to it turns dark. This is how the
+   bar looks selected without JavaScript. */
+.seg2 input:checked + span {
+  background: var(--ink);
+  color: var(--bg);
+}
+/* Keyboard focus ring drawn inside the span. */
+.seg2 input:focus-visible + span {
+  outline: 3px solid var(--y);
+  outline-offset: -3px;
+}
+/* charts */
+/* CHARTS. The legend row: flex, wraps, 16px gap, small grey text. */
+.lg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.88rem;
+  color: var(--ink2);
+  margin-bottom: 4px;
+}
+/* The colour square in the legend: 10px with slightly rounded corners. */
+.sw {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+/* Blue square for series 1. */
+.sw.s1 {
+  background: var(--s1);
+}
+/* Orange square for series 2. */
+.sw.s2 {
+  background: var(--s2);
+}
+/* The chart area is position: relative. */
+.plot {
+  position: relative;
+}
+/* The SVG chart is a block, never wider than its container, and overflow: visible so
+   labels at the edge are not cut. */
+.plot svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+/* Keyboard focus ring on the chart. */
+.plot svg:focus-visible {
+  outline: 3px solid var(--y);
+  outline-offset: 4px;
+}
+/* Chart gridlines: light grey. */
+.plot .gl {
+  stroke: var(--grid);
+}
+/* Chart baseline: darker grey. */
+.plot .bl {
+  stroke: var(--axis);
+}
+/* Axis labels: small mono grey text. fill is how SVG text is coloured. */
+.plot .ax {
+  fill: var(--ink2);
+  font:
+    11px "DM Mono",
+    monospace;
+}
+/* Labels on the lines: semi bold grey. */
+.plot .dl {
+  fill: var(--ink2);
+  font:
+    600 12px "Instrument Sans",
+    sans-serif;
+}
+/* The lines themselves: no fill, 2px thick, rounded joints and ends. */
+.plot .ln {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+/* Series 1 line is blue. */
+.ln.s1 {
+  stroke: var(--s1);
+}
+/* Series 2 line is orange. */
+.ln.s2 {
+  stroke: var(--s2);
+}
+/* End dot on a line: a ring in the card colour so it stands out. */
+.ep {
+  stroke: var(--card);
+  stroke-width: 2;
+}
+/* Series 1 end dot is blue. */
+.s1.ep {
+  fill: var(--s1);
+}
+/* Series 2 end dot is orange. */
+.s2.ep {
+  fill: var(--s2);
+}
+/* The hover crosshair line (dashed). It is not drawn in the look only version. */
+.plot .cx {
+  stroke: var(--axis);
+  stroke-dasharray: 3 3;
+}
+/* BAR CHARTS. A vertical stack of bar rows with 8px gaps. */
+.bars {
+  display: grid;
+  gap: 8px;
+}
+/* One row is a 3 column grid: label (about 38% of the width, at least 90px), the bar
+   (takes the rest), and the value (56px). Small padding and rounded corners. */
+.br {
+  display: grid;
+  grid-template-columns: minmax(90px, 38%) minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+/* Hover or keyboard focus highlights a row. */
+.br:hover,
+.br:focus-visible {
+  background: var(--alt);
+}
+/* Long labels are cut off with an ellipsis (...) instead of wrapping. */
+.bl2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The bar track: 12px tall with a thin line on the left (the axis). */
+.bt {
+  height: 12px;
+  border-left: 1px solid var(--axis);
+}
+/* The bar fill: a block 100% of the track height, blue, rounded on the right end. Its
+   width is set in the HTML (for example style width 63%). */
+.bt i {
+  display: block;
+  height: 100%;
+  background: var(--s1);
+  border-radius: 0 4px 4px 0;
+}
+/* The value on the right: right aligned with equal width digits. */
+.bv {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* THE STOCK HEALTH STRIP: a flex row of coloured segments, 16px tall, 2px between. */
+.seg3 {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  margin: 8px 0 16px;
+}
+/* Each segment is rounded and at least 6px wide so tiny values stay visible. */
+.seg3 i {
+  border-radius: 3px;
+  min-width: 6px;
+}
+/* Healthy segment: green. */
+.seg3 .ok {
+  background: var(--good);
+}
+/* Low segment: amber. */
+.seg3 .low {
+  background: var(--warn);
+}
+/* Out segment: red. */
+.seg3 .out {
+  background: var(--crit);
+}
+/* The health list: no bullets, grid with gaps. */
+.hl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+/* Each row is a flex row with a gap. */
+.hl li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* The badge grows to fill the row (flex: 1). */
+.hl .bd {
+  flex: 1;
+}
+/* The number is right aligned with equal width digits (via tabular numbers). */
+.hl b {
+  font-variant-numeric: tabular-nums;
+}
+@media (forced-colors: active) {
+  /*  HIGH CONTRAST MODE (Windows forced colours): add real borders so bars and segments
+     stay visible when colours are overridden. */
+  .bt i,
+  .seg3 i {
+    border: 1px solid CanvasText;
+  }
+}
+/* captcha */
+/* CAPTCHA. A row holding the picture and the input, wraps on small screens. */
+.cap {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+/* The captcha canvas: 200px by 62px but never wider than its container, a cream
+   background, thin border. */
+#capc {
+  width: 200px;
+  height: 62px;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  background: #f4f1e6;
+}
+/* THE HONEYPOT. A form field moved 9,999px off the left of the screen and shrunk to
+   1px. People never see it, but bots that fill every field give themselves away. */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+/* The typed captcha letters are uppercase, widely spaced and mono. */
+#cap {
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font:
+    500 1.2rem "DM Mono",
+    monospace;
+}
+/* The lockout message has no minimum height. */
+#lockMsg {
+  min-height: 0;
+}
+/* THE DEMO BUTTONS: two equal columns with a 10px gap. */
+.demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 480px) {
+  /*  On very small screens (480px or less) they stack into one column. */
+  .demo {
+    grid-template-columns: 1fr;
+  }
+}
+/* CUSTOMER PORTAL */
+/* CUSTOMER PORTAL. Centred container up to 1180px wide. */
+.cuw {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+/* Portal layout: a flexible column and a 340px cart column, aligned to the top. */
+.cu2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+/* The cart sticks 90px from the top while scrolling. */
+.cu2 .cart {
+  position: sticky;
+  top: calc(90px + env(safe-area-inset-top, 0px));
+}
+@media (max-width: 1000px) {
+  /*  At 1000px or less the portal becomes one column. */
+  .cu2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /*  And the cart stops being sticky. */
+  .cu2 .cart {
+    position: static;
+  }
+}
+/* Cards in the portal have 16px below. */
+#cuv .cd {
+  margin-bottom: 16px;
+}
+/* Flush cards (tables) have 8px below. */
+#cuv .cd.flush {
+  margin-bottom: 8px;
+}
+/* The search input in the portal toolbar can grow and is at least 220px. */
+#cuv .tools input {
+  flex: 1 1 220px;
+  width: auto;
+}
+/* A cart line: flex row with a gap. */
+.cartrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+/* The cart total: flex with the label left and the amount right, larger text. */
+.cartot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  margin: 12px 0;
+}
+/* The cart heading has no top margin. */
+.cart h3 {
+  margin: 0 0 10px;
+}
+/* Portal errors: red and small. */
+#cuv .err {
+  color: var(--bad);
+  font-size: 0.85rem;
+}
+/* Empty errors vanish. */
+#cuv .err:empty {
+  display: none;
+}
+/* A shipped status gets a dark border. */
+.c-shipped {
+  border-color: var(--ink);
+}
+/* The clickable part of a collapsible (details) block shows a pointer cursor. */
+details summary {
+  cursor: pointer;
+}
+
+/* company pages */
+/* COMPANY PAGES. A wrapping row of buttons, 8px gap. */
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* A white button with dark text and 24px space above (used on dark photos). */
+.btn.w {
+  background: #fff;
+  color: #222;
+  margin-top: 24px;
+}
+/* The top of each company page is at least 68% of the screen height. */
+.phero {
+  min-height: 68vh;
+}
+/* The secondary link bar under it: flex row that wraps, gaps, padding and a line
+   underneath. */
+.subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+}
+/* Each link has a transparent bottom border so the layout does not move on hover. */
+.subnav a {
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+}
+/* Hover, or the current page (aria-current), shows a visible underline. */
+.subnav a:hover,
+.subnav a[aria-current] {
+  border-bottom-color: currentColor;
+}
+/* A wide centred container up to 1400px. */
+.pgw {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* SERVICES ROWS. Each service is a two column grid (title left, text right, the right
+   is a little wider: 1.25fr), big gaps, 40px padding top and bottom, a line on top. */
+.rows .srow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 20px 64px;
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+}
+/* The small mono label above the first row has space below. */
+.rows > p.mono {
+  margin: 0 0 24px;
+}
+/* The last row also gets a line underneath. */
+.rows .srow:last-child {
+  border-bottom: 1px solid var(--line);
+}
+/* Row titles have a small top margin. */
+.rows h2 {
+  margin: 10px 0 0;
+}
+/* Row paragraphs: larger text, comfortable line height, up to 560px wide. */
+.rows p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin: 0 0 16px;
+  max-width: 560px;
+}
+/* The feature list: no bullets, no padding, up to 560px wide. */
+.rows ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 560px;
+}
+/* Each list item has padding on the left (room for the plus), a dashed line above, and
+   position: relative so the plus can be placed in it. */
+.rows li {
+  padding: 9px 0 9px 26px;
+  border-top: 1px dashed var(--line);
+  position: relative;
+}
+/* The "+" before each item is drawn with :before, positioned at the left edge in DM
+   Mono. No extra HTML needed. */
+.rows li:before {
+  content: "+";
+  position: absolute;
+  left: 0;
+  font:
+    13px "DM Mono",
+    monospace;
+  top: 12px;
+}
+/* PROCESS PAGE. The dark block at the top is at least 560px tall. */
+.phow {
+  min-height: 560px;
+}
+/* The numbered step list: no bullets, centred, up to 980px wide. */
+.steps {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 980px;
+}
+/* Each step is a two column grid: a 72px column for the number and the rest for the
+   text. Padding and a line above. */
+.steps li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 8px 20px;
+  padding: 34px 0;
+  border-top: 1px solid var(--line);
+}
+/* The last step also gets a line underneath. */
+.steps li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+/* The step number: a 46px circle with a dashed border, number centred. */
+.steps .n {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px dashed var(--ink);
+  border-radius: 50%;
+}
+/* Step headings are larger. */
+.steps h3 {
+  font-size: 1.7rem;
+  margin: 6px 0 10px;
+}
+/* Step paragraphs: larger text, comfortable line height, up to 640px. */
+.steps p {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 640px;
+}
+/* The small tag line under a step is small with a space above. */
+.steps p.tag {
+  font-size: 13px;
+  margin: 14px 0 0;
+}
+/* The tag style: faded. */
+.tag {
+  opacity: 0.7;
+}
+/* FACILITIES PAGE. The big statistics: auto-fit grid of columns at least 220px wide. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+}
+/* The big numbers: very large (clamp up to 5.5rem), light weight, tight letters. */
+.stats b {
+  display: block;
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+/* The caption under each number, limited to 260px. */
+.stats p {
+  margin: 10px 0 0;
+  max-width: 260px;
+}
+/* The facility cards grid: 24px above, big gaps. */
+.facs {
+  margin-top: 24px;
+  gap: 40px 20px;
+}
+/* Facility titles: 1.5rem. */
+.fac h3 {
+  font-size: 1.5rem;
+  margin: 6px 0 8px;
+}
+/* Caption paragraphs have 10px below. */
+.fac figcaption p {
+  margin: 0 0 10px;
+}
+/* The location line (mono) is faded and has no margin. */
+.fac figcaption p.mono {
+  opacity: 0.7;
+  margin: 0;
+}
+/* The spec table is a definition list (dl). It is a grid with two columns (auto and
+   the rest), with a line on top. */
+dl.spec {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0;
+  margin: 16px 0 0;
+  border-top: 1px solid var(--line);
+}
+/* Both the labels (dt) and values (dd) have padding, a line below and no margin. */
+.spec dt,
+.spec dd {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+}
+/* Labels: space on the right, never wrap, faded. */
+.spec dt {
+  padding-right: 18px;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+/* Values: right aligned. */
+.spec dd {
+  text-align: right;
+}
+/* THE FEATURE GRID on the home or company pages: three equal columns with spacing. */
+.feat {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 32px;
+  gap: 40px 0;
+}
+@media (max-width: 900px) {
+  /*  At 900px or less: two columns. */
+  .feat {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  /*  At 560px or less: one column. */
+  .feat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Each feature has a thin line on the left and side padding. */
+.feat > div {
+  border-left: 1px solid var(--line);
+  padding: 0 22px;
+}
+/* Feature titles have small margins. */
+.feat h3 {
+  margin: 8px 0 8px;
+}
+/* Feature paragraphs have no margin. */
+.feat p {
+  margin: 0;
+}
+/* Previous and next navigation container: centred, up to 1080px. */
+.pnav {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+/* Its inner row has custom margins. */
+.pnav .art-nav {
+  margin: 48px 0 56px;
+}
+@media (max-width: 800px) {
+  /*  PHONE VERSIONS (800px or less) of the company pages: service rows become one column
+     with smaller gaps and padding. */
+  .rows .srow {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 30px 0;
+  }
+  /*  Process steps use a narrower number column (56px). */
+  .steps li {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  /*  Process step titles get smaller. */
+  .steps h3 {
+    font-size: 1.45rem;
+  }
+}
+@media (max-width: 600px) {
+  /*  On phones (600px or less) the top block is a little shorter (60%). */
+  .phero {
+    min-height: 60vh;
+  }
+}
+@media (max-width: 640px) {
+  /*  PORTAL CATALOG ON PHONES (640px or less). The 2nd column (Category) is hidden to
+     make room. */
+  .cu2 .tb th:nth-child(2),
+  .cu2 .tb td:nth-child(2) {
+    display: none;
+  }
+  /*  Less padding in all cells. */
+  .cu2 .tb th,
+  .cu2 .tb td {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  /*  The stock bar inside the 4th column is moved off screen off screen, so only the icon
+     badge shows. */
+  .cu2 .tb td:nth-child(4) .bt {
+    position: absolute;
+    left: -9999px;
+  }
+  /*  The quantity column is narrower (46px). */
+  .cu2 .tb .cn {
+    width: 46px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}
+/* The captcha input placeholder text is normal (not wide spaced or uppercase), so the
+   hint is readable. */
+#cap::placeholder {
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  font-family: "Instrument Sans", sans-serif;
+  text-transform: none;
+}
+
+/* STOCK MOVEMENT FORM. A grid of auto fit columns (at least 210px) with a 14px column
+   gap, aligned to the top. */
+
+#mvf {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0 14px;
+  align-items: start;
+}
+/* The radio bar spans all columns (1 / -1 means first to last line) and is at most
+   440px. */
+#mvf fieldset.seg2 {
+  grid-column: 1/-1;
+  max-width: 440px;
+}
+/* The form buttons span all columns. */
+#mvf .mvb {
+  grid-column: 1/-1;
+}
+/* Wrapper groups (nx, ox, oa) use display: contents, which means the wrapper box
+   disappears and its fields join the grid directly. */
+#mvf .nx,
+#mvf .ox,
+#mvf .oa {
+  display: contents;
+}
+/* FIELDS THAT SHOW ONLY FOR THE SELECTED TYPE. The form has data-type "in", "out",
+   "xfer" or "adj". These rules hide the fields that do not belong to the current type,
+   for example transfer needs two locations. In the look only version the type is
+   fixed, so these rules only matter for the one visible layout. */
+#mvf[data-type="xfer"] .nx > .fl,
+#mvf:not([data-type="xfer"]) .ox > .fl,
+#mvf:not([data-type="adj"]) .oa > .fl {
+  display: none;
+}
+/* Mono cells in tables never wrap. */
+.tb td.mono {
+  white-space: nowrap;
+}
+/* Small gap after mono items in the activity list. */
+.act2 .mono {
+  margin-right: 8px;
+}
+/* Small gap after bold items in the activity list. */
+.act2 b {
+  margin-right: 6px;
+}
+/* LAST RULE: inputs and dropdowns inside the admin use the card colour (white or dark
+   card) instead of the page colour, so they stand out from the grey admin background. */
+#admin input:not([type="checkbox"]):not([type="radio"]),
+#admin select {
+  background: var(--card);
+}

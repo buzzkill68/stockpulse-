@@ -1,0 +1,2651 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>StockPulse: warehousing and inventory</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffdb5c'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='%23222'%3ES%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=DM+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-view="home">
+    <div id="prog" aria-hidden="true"></div>
+    <!-- ============ HEADER: logo, burger button, links (always visible) ============ -->
+    <header>
+      <a class="logo" href="#home">StockPulse</a
+      ><button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+      <nav class="mono">
+        <a id="dash" href="#admin">Dashboard</a><a id="auth" href="#login">Log in</a
+        ><a class="quote" href="#contact">Request a quote</a>
+      </nav>
+    </header>
+
+    <!-- ============ FULL-SCREEN MENU (opened by the burger button) ============ -->
+    <div id="menu">
+      <div class="cols">
+        <div>
+          <p class="mono">Main</p>
+          <a class="big" href="#home">Home</a><a class="big" href="#services">Services</a
+          ><a class="big" href="#process">Process</a><a class="big" href="#facilities">Facilities</a>
+        </div>
+        <div>
+          <p class="mono">More</p>
+          <a class="big" href="#platform">Platform</a><a class="big" href="#newsroom">Newsroom</a
+          ><a class="big" href="#login">Login</a>
+        </div>
+        <div>
+          <p class="mono">Contact</p>
+          <a class="btn y" href="#contact">Request a quote</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PAGE: HOME  (#home) ============
+     Each page is a <main class="view">. Only the one matching <body data-view> is shown. (see js/router.js) -->
+    <main id="home" class="view">
+      <!-- Hero: background video with the big headline -->
+      <section class="shot hero">
+        <video class="px" poster="images/hero.jpg" autoplay muted loop playsinline preload="auto">
+          <source src="videos/hero.webm" type="video/webm" />
+          <source src="videos/hero.mp4" type="video/mp4" />
+        </video>
+        <button type="button" class="vctl mono" id="vtoggle">Pause video</button>
+        <div>
+          <p class="mono">+ Home</p>
+          <div class="split">
+            <h1>Every pallet counted,<br />every order on time</h1>
+            <p>
+              Storage and stock control for businesses that can’t afford to lose track.<br /><br /><a
+                class="btn"
+                href="#contact"
+                >Request a quote</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- What we do: short intro + three points -->
+      <section class="pad" id="h-services">
+        <p class="mono">+ What we do</p>
+        <div class="what">
+          <h2 data-words>
+            We store, track and move your goods, so you always know what you have, where it sits and when it
+            leaves.
+          </h2>
+          <div class="cols">
+            <div>
+              <h3>Warehousing</h3>
+              <p>Flexible racked and floor storage with every bin labelled.</p>
+            </div>
+            <div>
+              <h3>Inventory control</h3>
+              <p>Live counts, low-stock flags and a clear record of changes.</p>
+            </div>
+            <div>
+              <h3>Returns handling</h3>
+              <p>Inspection, restocking, repair or recycling for returned items.</p>
+            </div>
+          </div>
+          <div class="btns">
+            <a class="btn" href="#services">Explore our services</a
+            ><a class="btn" href="#platform">Open the platform</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three photo panels: Storage / Accuracy / On-time delivery -->
+      <section class="panels">
+        <div class="shot">
+          <img class="px" src="images/wh.jpg" alt="" />
+          <div>
+            <span class="num mono">01</span>
+            <h2>Storage</h2>
+            <p>Space that grows and shrinks with your season.</p>
+          </div>
+        </div>
+        <div class="shot">
+          <img class="px" src="images/port.jpg" alt="" />
+          <div>
+            <span class="num mono">02</span>
+            <h2>Accuracy</h2>
+            <p>Goods are checked in, shelved and picked against one shared list.</p>
+          </div>
+        </div>
+        <div class="shot">
+          <img class="px" src="images/road.jpg" alt="" />
+          <div>
+            <span class="num mono">03</span>
+            <h2>On-time delivery</h2>
+            <p>Orders leave the dock on schedule and reach your customers.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How we work: dark photo section with three steps -->
+      <section class="shot how" id="h-process">
+        <img class="px" src="images/road.jpg" alt="" />
+        <div>
+          <p class="mono">+ How we work</p>
+          <h2 data-words>One simple route from the loading dock to your customer’s door.</h2>
+          <a class="btn w" href="#process">See the full process</a>
+        </div>
+        <div class="cols">
+          <p><span class="mono">[01]</span><br />Receive: count, inspect and label each delivery.</p>
+          <p><span class="mono">[02]</span><br />Store: assign a bin and update the stock list.</p>
+          <p><span class="mono">[03]</span><br />Dispatch: pick, pack and hand over to the carrier.</p>
+        </div>
+      </section>
+
+      <!-- Facilities teaser: three site cards linking to the Facilities page -->
+      <section class="pad" id="h-facilities">
+        <p class="mono">+ Facilities</p>
+        <div class="head">
+          <h2>Sites built around your stock</h2>
+          <a class="btn" href="#facilities">See our facilities</a>
+        </div>
+        <div class="grid3" style="margin-top: 24px">
+          <figure class="card">
+            <a href="#facilities"
+              ><img src="images/wh.jpg" alt="Racked pallets inside a large warehouse" />
+              <figcaption>
+                <p class="mono">Site 01</p>
+                <span class="t">Inland hub</span>
+              </figcaption></a
+            >
+          </figure>
+          <figure class="card">
+            <a href="#facilities"
+              ><img src="images/port.jpg" alt="Containers on trailers at a port terminal" />
+              <figcaption>
+                <p class="mono">Site 02</p>
+                <span class="t">Port-side site</span>
+              </figcaption></a
+            >
+          </figure>
+          <figure class="card">
+            <a href="#facilities"
+              ><img src="images/tun.jpg" alt="A train passing through a tunnel" />
+              <figcaption>
+                <p class="mono">Site 03</p>
+                <span class="t">Rail-linked cross-dock</span>
+              </figcaption></a
+            >
+          </figure>
+        </div>
+      </section>
+
+      <!-- Newsroom strip: cards are filled in by js/newsroom.js -->
+      <section class="pad" id="news">
+        <p class="mono">+ Recent articles</p>
+        <div class="head">
+          <h2>Newsroom</h2>
+          <a class="btn" href="#newsroom">View all</a>
+        </div>
+        <div class="rail" id="rail"></div>
+      </section>
+
+      <!-- Closing photo with a call to action -->
+      <section class="closer">
+        <img src="images/tun.jpg" alt="" />
+        <p class="mono lab">+ Let’s connect</p>
+        <h1>Moving Your Stock<br />Forward</h1>
+        <a class="gh" href="#contact">Contact us</a>
+      </section>
+
+      <!-- Request-a-quote form (demo: nothing is sent) -->
+      <section class="pad" id="contact">
+        <form id="quote" class="narrow">
+          <h2>Request a quote</h2>
+          <input placeholder="Your name" aria-label="Your name" required /><input
+            type="email"
+            placeholder="Email"
+            aria-label="Email"
+            required
+          /><input
+            placeholder="What do you need to store?"
+            aria-label="What do you need to store?"
+            required
+          />
+          <button class="btn y">Request a quote</button>
+          <p id="sent" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <!-- ============ PAGE: SERVICES  (#services) ============ -->
+    <main id="pgServices" class="view">
+      <section class="shot phero">
+        <img class="px" src="images/wh.jpg" alt="" />
+        <div class="gridfx" aria-hidden="true"></div>
+        <div>
+          <p class="mono">+ Services</p>
+          <div class="split">
+            <h1>Storage, stock control<br />and returns</h1>
+            <p>
+              One team for the space, the counts and the paperwork.<br /><br /><a class="btn" href="#contact"
+                >Request a quote</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+      <nav class="subnav mono" aria-label="Company pages">
+        <a href="#services" aria-current="page">Services</a><a href="#process">Process</a
+        ><a href="#facilities">Facilities</a>
+      </nav>
+
+      <section class="pad">
+        <p class="mono">+ Overview</p>
+        <div class="what">
+          <h2 data-words>
+            Whatever you sell, it needs a safe place to sit, an honest count and a quick way out of the door.
+            That is all we do.
+          </h2>
+        </div>
+      </section>
+
+      <section class="pad rows pgw" style="padding-top: 0">
+        <p class="mono">+ What’s included</p>
+        <div class="srow">
+          <div>
+            <span class="mono">[01]</span>
+            <h2>Warehousing</h2>
+          </div>
+          <div>
+            <p>
+              Racked pallets, shelving and floor space on flexible terms. Add room for the busy season and
+              hand it back afterwards.
+            </p>
+            <ul>
+              <li>Pallet racking and bulk floor storage</li>
+              <li>Every bin labelled with a scannable code</li>
+              <li>Short and long contracts</li>
+              <li>Racking sized to your products</li>
+            </ul>
+          </div>
+        </div>
+        <div class="srow">
+          <div>
+            <span class="mono">[02]</span>
+            <h2>Inventory control</h2>
+          </div>
+          <div>
+            <p>
+              A live stock list that matches what is on the shelf. Every receipt, pick and adjustment is
+              written to a ledger you can read.
+            </p>
+            <ul>
+              <li>Real-time counts in the customer platform</li>
+              <li>Low-stock flags against your reorder levels</li>
+              <li>Rolling cycle counts instead of one big stocktake</li>
+              <li>CSV exports for your accounts</li>
+            </ul>
+          </div>
+        </div>
+        <div class="srow">
+          <div>
+            <span class="mono">[03]</span>
+            <h2>Pick and pack</h2>
+          </div>
+          <div>
+            <p>
+              Orders are picked against one shared list, packed to your specification and handed to the
+              carrier.
+            </p>
+            <ul>
+              <li>Order cut-off for same-day dispatch</li>
+              <li>Your packaging or ours</li>
+              <li>Carrier labels and tracking numbers</li>
+              <li>Photo check of the parcel on request</li>
+            </ul>
+          </div>
+        </div>
+        <div class="srow">
+          <div>
+            <span class="mono">[04]</span>
+            <h2>Returns handling</h2>
+          </div>
+          <div>
+            <p>
+              Returned goods are inspected, graded and sent where they belong: back to stock, to repair or to
+              recycling.
+            </p>
+            <ul>
+              <li>Inspection against your grading rules</li>
+              <li>Restocking within the working day</li>
+              <li>Repair and refurbishment partners</li>
+              <li>Reports on why items come back</li>
+            </ul>
+          </div>
+        </div>
+        <div class="srow">
+          <div>
+            <span class="mono">[05]</span>
+            <h2>Receiving and cross-docking</h2>
+          </div>
+          <div>
+            <p>
+              Deliveries are counted and checked against the advance notice. Goods that don’t need storing
+              move straight across the dock.
+            </p>
+            <ul>
+              <li>Booked dock appointments</li>
+              <li>Count and damage check on arrival</li>
+              <li>Same-day discrepancy report</li>
+              <li>Pallet building and re-labelling</li>
+            </ul>
+          </div>
+        </div>
+        <div class="srow">
+          <div>
+            <span class="mono">[06]</span>
+            <h2>Kitting and labelling</h2>
+          </div>
+          <div>
+            <p>
+              Bundles, barcodes, price tags and inserts, done in the warehouse so your goods arrive ready to
+              sell.
+            </p>
+            <ul>
+              <li>Kits and multi-packs</li>
+              <li>Barcode and price labelling</li>
+              <li>Inserts and promotional material</li>
+              <li>Quality check before dispatch</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="shot how phow">
+        <img class="px" src="images/port.jpg" alt="" />
+        <div class="gridfx" aria-hidden="true"></div>
+        <div>
+          <p class="mono">+ How pricing works</p>
+          <h2 data-words>Three parts and no surprises.</h2>
+        </div>
+        <div class="cols">
+          <p>
+            <span class="mono">[01]</span><br />Storage: a monthly rate per pallet position or shelf bin. You
+            only pay for the space you use.
+          </p>
+          <p>
+            <span class="mono">[02]</span><br />Handling: a fixed fee per pallet received and per order
+            picked. Rates fall as your volume grows.
+          </p>
+          <p>
+            <span class="mono">[03]</span><br />Extras: returns, kitting and special packaging are quoted per
+            job and agreed before we start.
+          </p>
+        </div>
+      </section>
+
+      <div class="band">
+        <h2>Not sure which services you need?</h2>
+        <a class="btn y" href="#contact">Request a quote</a>
+      </div>
+      <div class="pnav">
+        <div class="art-nav">
+          <a href="#facilities"
+            ><span class="mono">Previous page</span><br /><span class="t">Facilities</span></a
+          ><a class="next" href="#process"
+            ><span class="mono">Next page</span><br /><span class="t">Process</span></a
+          >
+        </div>
+      </div>
+    </main>
+
+    <!-- ============ PAGE: PROCESS  (#process) ============ -->
+    <main id="pgProcess" class="view">
+      <section class="shot phero">
+        <img class="px" src="images/road.jpg" alt="" />
+        <div class="gridfx" aria-hidden="true"></div>
+        <div>
+          <p class="mono">+ Process</p>
+          <div class="split">
+            <h1>From the loading dock<br />to your customer’s door</h1>
+            <p>
+              Six steps, one shared stock list and no guesswork.<br /><br /><a class="btn" href="#contact"
+                >Request a quote</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+      <nav class="subnav mono" aria-label="Company pages">
+        <a href="#services">Services</a><a href="#process" aria-current="page">Process</a
+        ><a href="#facilities">Facilities</a>
+      </nav>
+
+      <section class="pad">
+        <p class="mono">+ Overview</p>
+        <div class="what">
+          <h2 data-words>
+            Every pallet follows the same route. Each step leaves a record, so you can always see where your
+            goods are and who touched them last.
+          </h2>
+        </div>
+      </section>
+
+      <section class="pad" style="padding-top: 0">
+        <ol class="steps">
+          <li>
+            <span class="n mono">01</span>
+            <div>
+              <h3>Set up</h3>
+              <p>
+                We agree your products, bin locations and reorder levels, then load your catalogue into the
+                platform. Your customer login is ready the same week.
+              </p>
+              <p class="mono tag">You get: a customer portal login</p>
+            </div>
+          </li>
+          <li>
+            <span class="n mono">02</span>
+            <div>
+              <h3>Receive</h3>
+              <p>
+                Your delivery arrives at a booked dock slot. We count it, check it against the advance notice,
+                photograph any damage and label every carton.
+              </p>
+              <p class="mono tag">You see: a receipt in the movements log</p>
+            </div>
+          </li>
+          <li>
+            <span class="n mono">03</span>
+            <div>
+              <h3>Store</h3>
+              <p>
+                Each pallet is given a bin and the stock list updates straight away. Fast-moving lines sit
+                nearest the dock.
+              </p>
+              <p class="mono tag">You see: live on-hand counts</p>
+            </div>
+          </li>
+          <li>
+            <span class="n mono">04</span>
+            <div>
+              <h3>Pick and pack</h3>
+              <p>
+                Orders placed in the portal are picked against one list, packed to your specification and
+                checked before they leave.
+              </p>
+              <p class="mono tag">You see: order status from Placed to Shipped</p>
+            </div>
+          </li>
+          <li>
+            <span class="n mono">05</span>
+            <div>
+              <h3>Dispatch</h3>
+              <p>
+                The carrier collects from the dock. Stock is deducted when an order ships, so your counts
+                always match what has left the building.
+              </p>
+              <p class="mono tag">You see: shipped orders and updated stock</p>
+            </div>
+          </li>
+          <li>
+            <span class="n mono">06</span>
+            <div>
+              <h3>Count and improve</h3>
+              <p>
+                We count a slice of the warehouse every week and fix any difference at once. Each month you
+                get a short report on accuracy, turnover and returns.
+              </p>
+              <p class="mono tag">You get: a monthly report</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="shot how phow">
+        <img class="px" src="images/tun.jpg" alt="" />
+        <div class="gridfx" aria-hidden="true"></div>
+        <div>
+          <p class="mono">+ Our targets</p>
+          <h2 data-words>What we hold ourselves to on every account.</h2>
+        </div>
+        <div>
+          <div class="stats">
+            <div>
+              <b>99.5%</b>
+              <p>Count accuracy on weekly cycle counts</p>
+            </div>
+            <div>
+              <b>24 h</b>
+              <p>From dock arrival to the shelf and your stock list</p>
+            </div>
+            <div>
+              <b>2 pm</b>
+              <p>Order cut-off for same-day dispatch</p>
+            </div>
+          </div>
+          <p class="mono tag" style="margin: 32px 0 0">
+            Targets, not guarantees. Exact service levels are set in your agreement.
+          </p>
+        </div>
+      </section>
+
+      <section class="pad">
+        <p class="mono">+ Staying in the loop</p>
+        <div class="what">
+          <h2>You never have to ring us to find out what’s on the shelf.</h2>
+          <div class="cols">
+            <div>
+              <h3>Customer portal</h3>
+              <p>Browse live stock and place orders at any time.</p>
+            </div>
+            <div>
+              <h3>Alerts</h3>
+              <p>Low-stock flags before you run out.</p>
+            </div>
+            <div>
+              <h3>Reports</h3>
+              <p>Monthly accuracy, turnover and returns.</p>
+            </div>
+          </div>
+          <a class="btn" href="#platform">Open the platform</a>
+        </div>
+      </section>
+
+      <div class="band">
+        <h2>Want this working in your warehouse?</h2>
+        <a class="btn y" href="#contact">Request a quote</a>
+      </div>
+      <div class="pnav">
+        <div class="art-nav">
+          <a href="#services"><span class="mono">Previous page</span><br /><span class="t">Services</span></a
+          ><a class="next" href="#facilities"
+            ><span class="mono">Next page</span><br /><span class="t">Facilities</span></a
+          >
+        </div>
+      </div>
+    </main>
+
+    <!-- ============ PAGE: FACILITIES  (#facilities) ============ -->
+    <main id="pgFacilities" class="view">
+      <section class="shot phero">
+        <img class="px" src="images/port.jpg" alt="" />
+        <div class="gridfx" aria-hidden="true"></div>
+        <div>
+          <p class="mono">+ Facilities</p>
+          <div class="split">
+            <h1>Sites built around<br />how stock moves</h1>
+            <p>
+              Three sites, one process and one stock list across all of them.<br /><br /><a
+                class="btn"
+                href="#contact"
+                >Book a site visit</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+      <nav class="subnav mono" aria-label="Company pages">
+        <a href="#services">Services</a><a href="#process">Process</a
+        ><a href="#facilities" aria-current="page">Facilities</a>
+      </nav>
+
+      <section class="pad">
+        <p class="mono">+ Overview</p>
+        <div class="what">
+          <h2 data-words>
+            Pick the site that suits your goods and your carriers. Whichever you choose, the racking, labels
+            and stock list work the same way.
+          </h2>
+        </div>
+      </section>
+
+      <section class="pad pgw" style="padding-top: 0">
+        <p class="mono">+ Our sites</p>
+        <div class="grid3 facs">
+          <figure class="card fac">
+            <img src="images/wh.jpg" alt="Racked pallets inside a large warehouse" />
+            <figcaption>
+              <p class="mono">Site 01</p>
+              <h3>Inland hub</h3>
+              <p>Pallet racking and shelving for general goods, close to the motorway network.</p>
+              <dl class="spec">
+                <dt class="mono">Floor area</dt>
+                <dd>12,000 m²</dd>
+                <dt class="mono">Pallet positions</dt>
+                <dd>9,500</dd>
+                <dt class="mono">Dock doors</dt>
+                <dd>14</dd>
+                <dt class="mono">Best for</dt>
+                <dd>Retail and e-commerce stock</dd>
+              </dl>
+            </figcaption>
+          </figure>
+          <figure class="card fac">
+            <img src="images/port.jpg" alt="Containers on trailers at a port terminal" />
+            <figcaption>
+              <p class="mono">Site 02</p>
+              <h3>Port-side site</h3>
+              <p>Short transfers from the container terminal, with space for bulk and floor-stacked goods.</p>
+              <dl class="spec">
+                <dt class="mono">Floor area</dt>
+                <dd>8,000 m²</dd>
+                <dt class="mono">Pallet positions</dt>
+                <dd>5,200</dd>
+                <dt class="mono">Dock doors</dt>
+                <dd>10</dd>
+                <dt class="mono">Best for</dt>
+                <dd>Imports and container unloading</dd>
+              </dl>
+            </figcaption>
+          </figure>
+          <figure class="card fac">
+            <img src="images/tun.jpg" alt="A train passing through a tunnel" />
+            <figcaption>
+              <p class="mono">Site 03</p>
+              <h3>Rail-linked cross-dock</h3>
+              <p>Goods move across the dock to rail or road within hours rather than days.</p>
+              <dl class="spec">
+                <dt class="mono">Floor area</dt>
+                <dd>4,500 m²</dd>
+                <dt class="mono">Pallet positions</dt>
+                <dd>1,800</dd>
+                <dt class="mono">Dock doors</dt>
+                <dd>18</dd>
+                <dt class="mono">Best for</dt>
+                <dd>Fast transfers and consolidation</dd>
+              </dl>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="pad pgw" style="padding-top: 0">
+        <p class="mono">+ Standard on every site</p>
+        <h2>The same basics, wherever your stock sits.</h2>
+        <div class="feat">
+          <div>
+            <span class="mono">[01]</span>
+            <h3>Secure</h3>
+            <p>Fenced yard, CCTV and keyed access to every zone.</p>
+          </div>
+          <div>
+            <span class="mono">[02]</span>
+            <h3>Safe</h3>
+            <p>Fire detection and sprinklers, marked aisles and trained forklift operators.</p>
+          </div>
+          <div>
+            <span class="mono">[03]</span>
+            <h3>Labelled</h3>
+            <p>Every bin carries a scannable label that matches your stock list.</p>
+          </div>
+          <div>
+            <span class="mono">[04]</span>
+            <h3>Insured</h3>
+            <p>Goods are held under warehouse insurance. Certificates are available on request.</p>
+          </div>
+          <div>
+            <span class="mono">[05]</span>
+            <h3>Flexible</h3>
+            <p>Racked, floor and caged zones, so the space fits the goods.</p>
+          </div>
+          <div>
+            <span class="mono">[06]</span>
+            <h3>Connected</h3>
+            <p>Dock scanners update your stock list as goods arrive and leave.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="band">
+        <h2>Want to see a site for yourself?</h2>
+        <a class="btn y" href="#contact">Book a site visit</a>
+      </div>
+      <div class="pnav">
+        <div class="art-nav">
+          <a href="#process"><span class="mono">Previous page</span><br /><span class="t">Process</span></a
+          ><a class="next" href="#services"
+            ><span class="mono">Next page</span><br /><span class="t">Services</span></a
+          >
+        </div>
+      </div>
+    </main>
+
+    <!-- ============ PAGE: CUSTOMER PORTAL  (#platform) ============
+     LOOK-ONLY: the tables, cart and charts below are fixed sample content.
+     The buttons are there for the design and have no code behind them.
+     Only the three tabs work (see js/main.js and showPortalTab in js/router.js). -->
+    <main id="platform" class="view pad">
+      <div class="cuw">
+        <h2>Customer portal</h2>
+        <p id="locked">
+          <a href="#login"><u>Log in</u></a> to browse stock and place orders.
+        </p>
+        <div id="stock">
+          <p id="who" class="mono"></p>
+          <p id="toDash"><a class="btn y" href="#admin">Open the admin dashboard</a></p>
+          <div class="tabs" id="cuTabs" role="group" aria-label="Portal sections">
+            <button data-tab="catalog" aria-pressed="true">Catalog (42)</button
+            ><button data-tab="orders" aria-pressed="false">My orders</button
+            ><button data-tab="insights" aria-pressed="false">Insights</button>
+          </div>
+          <div id="cuv">
+            <div class="pane" data-pane="catalog">
+              <div class="cu2">
+                <section>
+                  <div class="tools">
+                    <input
+                      id="q"
+                      type="search"
+                      placeholder="Search by item name"
+                      aria-label="Search stock"
+                      autocomplete="off"
+                      value=""
+                    /><select id="pc" aria-label="Category">
+                      <option value="">All categories</option>
+                      <option>Consumables</option>
+                      <option>Electronics</option>
+                      <option>Equipment</option>
+                      <option>Packaging</option>
+                      <option>Pallets &amp; racking</option>
+                      <option>Safety</option>
+                    </select>
+                  </div>
+                  <div class="cd flush">
+                    <div class="scroll">
+                      <table class="tb">
+                        <thead>
+                          <tr>
+                            <th>Item</th>
+                            <th>Category</th>
+                            <th class="r">Price</th>
+                            <th>Stock</th>
+                            <th class="r">Order</th>
+                          </tr>
+                        </thead>
+                        <tbody id="cuRows">
+                          <tr>
+                            <td>Barcode scanner<small>ELC-001</small></td>
+                            <td>Electronics</td>
+                            <td class="r">$185.00</td>
+                            <td>
+                              <span title="In stock" class="bd ok"
+                                ><i aria-hidden="true">✓</i><span class="bt">In stock</span></span
+                              >
+                            </td>
+                            <td class="r nw">
+                              <input
+                                class="cn"
+                                type="number"
+                                min="1"
+                                max="15"
+                                step="1"
+                                value="1"
+                                aria-label="Quantity of Barcode scanner"
+                              />
+                              <button class="btn y sm">Add</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Bubble wrap 50 m roll<small>PKG-005</small></td>
+                            <td>Packaging</td>
+                            <td class="r">$17.00</td>
+                            <td>
+                              <span title="In stock" class="bd ok"
+                                ><i aria-hidden="true">✓</i><span class="bt">In stock</span></span
+                              >
+                            </td>
+                            <td class="r nw">
+                              <input
+                                class="cn"
+                                type="number"
+                                min="1"
+                                max="34"
+                                step="1"
+                                value="1"
+                                aria-label="Quantity of Bubble wrap 50 m roll"
+                              />
+                              <button class="btn y sm">Add</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Cardboard carton 400x300<small>PKG-001</small></td>
+                            <td>Packaging</td>
+                            <td class="r">$1.40</td>
+                            <td>
+                              <span title="In stock" class="bd ok"
+                                ><i aria-hidden="true">✓</i><span class="bt">In stock</span></span
+                              >
+                            </td>
+                            <td class="r nw">
+                              <input
+                                class="cn"
+                                type="number"
+                                min="1"
+                                max="240"
+                                step="1"
+                                value="1"
+                                aria-label="Quantity of Cardboard carton 400x300"
+                              />
+                              <button class="btn y sm">Add</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Euro pallet EPAL<small>PAL-001</small></td>
+                            <td>Pallets &amp; racking</td>
+                            <td class="r">$13.00</td>
+                            <td>
+                              <span title="In stock" class="bd ok"
+                                ><i aria-hidden="true">✓</i><span class="bt">In stock</span></span
+                              >
+                            </td>
+                            <td class="r nw">
+                              <input
+                                class="cn"
+                                type="number"
+                                min="1"
+                                max="310"
+                                step="1"
+                                value="1"
+                                aria-label="Quantity of Euro pallet EPAL"
+                              />
+                              <button class="btn y sm">Add</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>First-aid kit<small>SAF-005</small></td>
+                            <td>Safety</td>
+                            <td class="r">$29.00</td>
+                            <td>
+                              <span title="In stock" class="bd ok"
+                                ><i aria-hidden="true">✓</i><span class="bt">In stock</span></span
+                              >
+                            </td>
+                            <td class="r nw">
+                              <input
+                                class="cn"
+                                type="number"
+                                min="1"
+                                max="6"
+                                step="1"
+                                value="1"
+                                aria-label="Quantity of First-aid kit"
+                              />
+                              <button class="btn y sm">Add</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Handheld terminal<small>ELC-002</small></td>
+                            <td>Electronics</td>
+                            <td class="r">$980.00</td>
+                            <td>
+                              <span title="Low stock" class="bd low"
+                                ><i aria-hidden="true">▲</i><span class="bt">Low stock</span></span
+                              >
+                            </td>
+                            <td class="r nw">
+                              <input
+                                class="cn"
+                                type="number"
+                                min="1"
+                                max="3"
+                                step="1"
+                                value="1"
+                                aria-label="Quantity of Handheld terminal"
+                              />
+                              <button class="btn y sm">Add</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Hard hat<small>SAF-004</small></td>
+                            <td>Safety</td>
+                            <td class="r">$12.00</td>
+                            <td>
+                              <span title="In stock" class="bd ok"
+                                ><i aria-hidden="true">✓</i><span class="bt">In stock</span></span
+                              >
+                            </td>
+                            <td class="r nw">
+                              <input
+                                class="cn"
+                                type="number"
+                                min="1"
+                                max="48"
+                                step="1"
+                                value="1"
+                                aria-label="Quantity of Hard hat"
+                              />
+                              <button class="btn y sm">Add</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Label printer<small>EQP-003</small></td>
+                            <td>Equipment</td>
+                            <td class="r">$450.00</td>
+                            <td>
+                              <span title="In stock" class="bd ok"
+                                ><i aria-hidden="true">✓</i><span class="bt">In stock</span></span
+                              >
+                            </td>
+                            <td class="r nw">
+                              <input
+                                class="cn"
+                                type="number"
+                                min="1"
+                                max="4"
+                                step="1"
+                                value="1"
+                                aria-label="Quantity of Label printer"
+                              />
+                              <button class="btn y sm">Add</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Marker pens (box of 12)<small>CON-004</small></td>
+                            <td>Consumables</td>
+                            <td class="r">$9.50</td>
+                            <td>
+                              <span title="In stock" class="bd ok"
+                                ><i aria-hidden="true">✓</i><span class="bt">In stock</span></span
+                              >
+                            </td>
+                            <td class="r nw">
+                              <input
+                                class="cn"
+                                type="number"
+                                min="1"
+                                max="30"
+                                step="1"
+                                value="1"
+                                aria-label="Quantity of Marker pens (box of 12)"
+                              />
+                              <button class="btn y sm">Add</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Pallet wrap 500mm roll<small>PKG-003</small></td>
+                            <td>Packaging</td>
+                            <td class="r">$9.50</td>
+                            <td>
+                              <span title="Low stock" class="bd low"
+                                ><i aria-hidden="true">▲</i><span class="bt">Low stock</span></span
+                              >
+                            </td>
+                            <td class="r nw">
+                              <input
+                                class="cn"
+                                type="number"
+                                min="1"
+                                max="8"
+                                step="1"
+                                value="1"
+                                aria-label="Quantity of Pallet wrap 500mm roll"
+                              />
+                              <button class="btn y sm">Add</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Stretch film hand roll<small>CON-003</small></td>
+                            <td>Consumables</td>
+                            <td class="r">$5.50</td>
+                            <td>
+                              <span title="Low stock" class="bd low"
+                                ><i aria-hidden="true">▲</i><span class="bt">Low stock</span></span
+                              >
+                            </td>
+                            <td class="r nw">
+                              <input
+                                class="cn"
+                                type="number"
+                                min="1"
+                                max="18"
+                                step="1"
+                                value="1"
+                                aria-label="Quantity of Stretch film hand roll"
+                              />
+                              <button class="btn y sm">Add</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Void-fill paper 1000 sheets<small>PKG-006</small></td>
+                            <td>Packaging</td>
+                            <td class="r">$12.00</td>
+                            <td>
+                              <span title="Out of stock" class="bd out"
+                                ><i aria-hidden="true">✕</i><span class="bt">Out of stock</span></span
+                              >
+                            </td>
+                            <td class="r nw"><span class="mono">Unavailable</span></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <p class="mono sumline">12 products · 8 in stock · 3 low · 1 unavailable</p>
+                </section>
+                <aside class="cd cart" id="cuCart">
+                  <h3>Your order</h3>
+                  <ul class="act2">
+                    <li>
+                      <b>Cardboard carton 400x300</b><small>$1.40 each</small
+                      ><span class="cartrow"
+                        ><input
+                          class="cn"
+                          type="number"
+                          min="1"
+                          max="240"
+                          step="1"
+                          value="24"
+                          aria-label="Quantity of Cardboard carton 400x300 in your order"
+                        /><span class="grow"></span><span>$33.60</span
+                        ><button class="btn ghost sm" aria-label="Remove Cardboard carton 400x300">
+                          Remove
+                        </button></span
+                      >
+                    </li>
+                    <li>
+                      <b>Bubble wrap 50 m roll</b><small>$17.00 each</small
+                      ><span class="cartrow"
+                        ><input
+                          class="cn"
+                          type="number"
+                          min="1"
+                          max="34"
+                          step="1"
+                          value="6"
+                          aria-label="Quantity of Bubble wrap 50 m roll in your order"
+                        /><span class="grow"></span><span>$102.00</span
+                        ><button class="btn ghost sm" aria-label="Remove Bubble wrap 50 m roll">
+                          Remove
+                        </button></span
+                      >
+                    </li>
+                    <li>
+                      <b>Barcode scanner</b><small>$185.00 each</small
+                      ><span class="cartrow"
+                        ><input
+                          class="cn"
+                          type="number"
+                          min="1"
+                          max="15"
+                          step="1"
+                          value="12"
+                          aria-label="Quantity of Barcode scanner in your order"
+                        /><span class="grow"></span><span>$2,220.00</span
+                        ><button class="btn ghost sm" aria-label="Remove Barcode scanner">
+                          Remove
+                        </button></span
+                      >
+                    </li>
+                  </ul>
+                  <p class="cartot"><span>Total</span><b>$2,355.60</b></p>
+                  <div class="fl">
+                    <label for="cuNote">Delivery note (optional)</label
+                    ><input id="cuNote" maxlength="100" autocomplete="off" />
+                  </div>
+                  <span class="err" id="cuErr" role="alert"></span><button class="btn y">Place order</button>
+                </aside>
+              </div>
+            </div>
+            <!-- Admin screen: orders -->
+            <div class="pane" data-pane="orders" hidden>
+              <div class="cd flush">
+                <div class="scroll">
+                  <table class="tb">
+                    <thead>
+                      <tr>
+                        <th>Order</th>
+                        <th>Placed</th>
+                        <th>Items</th>
+                        <th class="r">Units</th>
+                        <th class="r">Total</th>
+                        <th>Status</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="mono">SO-5016</td>
+                        <td class="nw">17 Dec</td>
+                        <td>
+                          <details>
+                            <summary>2 items</summary>
+                            <ul class="act2 tight">
+                              <li>8 × Safety gloves (pair) <small>$3.20 each</small></li>
+                              <li>6 × Cardboard carton 400x300 <small>$1.40 each</small></li>
+                            </ul>
+                          </details>
+                        </td>
+                        <td class="r">14</td>
+                        <td class="r">$34.00</td>
+                        <td><span class="chip c-placed">Placed</span></td>
+                        <td class="r nw">
+                          <button class="btn ghost sm">Cancel</button>
+                          <button class="btn ghost sm">Order again</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="mono">SO-5014</td>
+                        <td class="nw">10 Dec</td>
+                        <td>
+                          <details>
+                            <summary>2 items</summary>
+                            <ul class="act2 tight">
+                              <li>2 × Handheld terminal <small>$980.00 each</small></li>
+                              <li>2 × Label printer <small>$450.00 each</small></li>
+                            </ul>
+                          </details>
+                        </td>
+                        <td class="r">4</td>
+                        <td class="r">$2,860.00</td>
+                        <td><span class="chip c-shipped">Shipped</span></td>
+                        <td class="r nw"><button class="btn ghost sm">Order again</button></td>
+                      </tr>
+                      <tr>
+                        <td class="mono">SO-5011</td>
+                        <td class="nw">30 Nov</td>
+                        <td>
+                          <details>
+                            <summary>3 items</summary>
+                            <ul class="act2 tight">
+                              <li>23 × Void-fill paper 1000 sheets <small>$12.00 each</small></li>
+                              <li>9 × Plastic pallet 1200x1000 <small>$34.00 each</small></li>
+                              <li>2 × Handheld terminal <small>$980.00 each</small></li>
+                            </ul>
+                          </details>
+                        </td>
+                        <td class="r">34</td>
+                        <td class="r">$2,542.00</td>
+                        <td><span class="chip c-shipped">Shipped</span></td>
+                        <td class="r nw"><button class="btn ghost sm">Order again</button></td>
+                      </tr>
+                      <tr>
+                        <td class="mono">SO-5010</td>
+                        <td class="nw">26 Nov</td>
+                        <td>
+                          <details>
+                            <summary>2 items</summary>
+                            <ul class="act2 tight">
+                              <li>68 × Pallet wrap 500mm roll <small>$9.50 each</small></li>
+                              <li>1 × Manual pallet jack <small>$360.00 each</small></li>
+                            </ul>
+                          </details>
+                        </td>
+                        <td class="r">69</td>
+                        <td class="r">$1,006.00</td>
+                        <td><span class="chip c-shipped">Shipped</span></td>
+                        <td class="r nw"><button class="btn ghost sm">Order again</button></td>
+                      </tr>
+                      <tr>
+                        <td class="mono">SO-5009</td>
+                        <td class="nw">23 Nov</td>
+                        <td>
+                          <details>
+                            <summary>1 item</summary>
+                            <ul class="act2 tight">
+                              <li>13 × Marker pens (box of 12) <small>$9.50 each</small></li>
+                            </ul>
+                          </details>
+                        </td>
+                        <td class="r">13</td>
+                        <td class="r">$123.50</td>
+                        <td><span class="chip c-shipped">Shipped</span></td>
+                        <td class="r nw"><button class="btn ghost sm">Order again</button></td>
+                      </tr>
+                      <tr>
+                        <td class="mono">SO-5007</td>
+                        <td class="nw">17 Nov</td>
+                        <td>
+                          <details>
+                            <summary>3 items</summary>
+                            <ul class="act2 tight">
+                              <li>98 × Zip ties 300 mm (bag of 100) <small>$3.90 each</small></li>
+                              <li>72 × Cardboard carton 600x400 <small>$1.90 each</small></li>
+                              <li>2 × Plastic pallet 1200x1000 <small>$34.00 each</small></li>
+                            </ul>
+                          </details>
+                        </td>
+                        <td class="r">172</td>
+                        <td class="r">$587.00</td>
+                        <td><span class="chip c-cancelled">Cancelled</span></td>
+                        <td class="r nw"><button class="btn ghost sm">Order again</button></td>
+                      </tr>
+                      <tr>
+                        <td class="mono">SO-5005</td>
+                        <td class="nw">10 Nov</td>
+                        <td>
+                          <details>
+                            <summary>1 item</summary>
+                            <ul class="act2 tight">
+                              <li>5 × First-aid kit <small>$29.00 each</small></li>
+                            </ul>
+                          </details>
+                        </td>
+                        <td class="r">5</td>
+                        <td class="r">$145.00</td>
+                        <td><span class="chip c-shipped">Shipped</span></td>
+                        <td class="r nw"><button class="btn ghost sm">Order again</button></td>
+                      </tr>
+                      <tr>
+                        <td class="mono">SO-5003</td>
+                        <td class="nw">4 Nov</td>
+                        <td>
+                          <details>
+                            <summary>1 item</summary>
+                            <ul class="act2 tight">
+                              <li>7 × Safety boots size 42 <small>$69.00 each</small></li>
+                            </ul>
+                          </details>
+                        </td>
+                        <td class="r">7</td>
+                        <td class="r">$483.00</td>
+                        <td><span class="chip c-shipped">Shipped</span></td>
+                        <td class="r nw"><button class="btn ghost sm">Order again</button></td>
+                      </tr>
+                      <tr>
+                        <td class="mono">SO-5002</td>
+                        <td class="nw">1 Nov</td>
+                        <td>
+                          <details>
+                            <summary>3 items</summary>
+                            <ul class="act2 tight">
+                              <li>94 × Hi-vis vest <small>$8.00 each</small></li>
+                              <li>5 × Pallet collar <small>$22.00 each</small></li>
+                              <li>32 × Pallet wrap 500mm roll <small>$9.50 each</small></li>
+                            </ul>
+                          </details>
+                        </td>
+                        <td class="r">131</td>
+                        <td class="r">$1,166.00</td>
+                        <td><span class="chip c-shipped">Shipped</span></td>
+                        <td class="r nw"><button class="btn ghost sm">Order again</button></td>
+                      </tr>
+                      <tr>
+                        <td class="mono">SO-5001</td>
+                        <td class="nw">28 Oct</td>
+                        <td>
+                          <details>
+                            <summary>2 items</summary>
+                            <ul class="act2 tight">
+                              <li>96 × Void-fill paper 1000 sheets <small>$12.00 each</small></li>
+                              <li>85 × Hi-vis vest <small>$8.00 each</small></li>
+                            </ul>
+                          </details>
+                        </td>
+                        <td class="r">181</td>
+                        <td class="r">$1,832.00</td>
+                        <td><span class="chip c-shipped">Shipped</span></td>
+                        <td class="r nw"><button class="btn ghost sm">Order again</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="pane" data-pane="insights" hidden>
+              <div class="kpis">
+                <div class="kpi">
+                  <span class="mono">Orders placed</span><strong>9</strong><small>1 cancelled</small>
+                </div>
+                <div class="kpi"><span class="mono">Units ordered</span><strong>458</strong></div>
+                <div class="kpi">
+                  <span class="mono">Total spent</span><strong>$10,191.50</strong
+                  ><small>excluding cancelled</small>
+                </div>
+                <div class="kpi"><span class="mono">Average order</span><strong>$1,132.39</strong></div>
+              </div>
+              <div class="grid2 w">
+                <section class="cd">
+                  <div class="ch">
+                    <h3>Units ordered per week</h3>
+                    <span class="grow"></span
+                    ><button class="btn ghost sm" aria-pressed="false">Show table</button>
+                  </div>
+                  <div class="plot" id="cuWeek"></div>
+                </section>
+                <section class="cd">
+                  <div class="ch"><h3>Catalog availability</h3></div>
+                  <div class="seg3" role="img" aria-label="19 in stock, 4 low, 1 unavailable">
+                    <i class="ok" style="flex: 19"></i><i class="low" style="flex: 4"></i
+                    ><i class="out" style="flex: 1"></i>
+                  </div>
+                  <ul class="hl">
+                    <li>
+                      <span class="bd ok"><i aria-hidden="true">✓</i>In stock</span><b>19</b
+                      ><span class="mono">79.2%</span>
+                    </li>
+                    <li>
+                      <span class="bd low"><i aria-hidden="true">▲</i>Low stock</span><b>4</b
+                      ><span class="mono">16.7%</span>
+                    </li>
+                    <li>
+                      <span class="bd out"><i aria-hidden="true">✕</i>Out of stock</span><b>1</b
+                      ><span class="mono">4.2%</span>
+                    </li>
+                  </ul>
+                </section>
+              </div>
+              <div class="grid2">
+                <section class="cd">
+                  <div class="ch"><h3>Your most ordered items</h3></div>
+                  <div id="cuTop">
+                    <div class="bars">
+                      <div class="br">
+                        <span class="bl2">Hi-vis vest</span><span class="bt"><i style="width: 100%"></i></span
+                        ><span class="bv">179</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Void-fill paper 1000 sheets</span
+                        ><span class="bt"><i style="width: 66.4804469273743%"></i></span
+                        ><span class="bv">119</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Pallet wrap 500mm roll</span
+                        ><span class="bt"><i style="width: 55.865921787709496%"></i></span
+                        ><span class="bv">100</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Marker pens (box of 12)</span
+                        ><span class="bt"><i style="width: 7.262569832402235%"></i></span
+                        ><span class="bv">13</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Plastic pallet 1200x1000</span
+                        ><span class="bt"><i style="width: 5.027932960893855%"></i></span
+                        ><span class="bv">9</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section class="cd">
+                  <div class="ch"><h3>Spend by category</h3></div>
+                  <div id="cuCat">
+                    <div class="bars">
+                      <div class="br">
+                        <span class="bl2">Electronics</span><span class="bt"><i style="width: 100%"></i></span
+                        ><span class="bv">$3.9K</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Packaging</span
+                        ><span class="bt"><i style="width: 60.87755102040816%"></i></span
+                        ><span class="bv">$2.4K</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Safety</span
+                        ><span class="bt"><i style="width: 53.20408163265306%"></i></span
+                        ><span class="bv">$2.1K</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Equipment</span
+                        ><span class="bt"><i style="width: 32.142857142857146%"></i></span
+                        ><span class="bv">$1.3K</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Pallets &amp; racking</span
+                        ><span class="bt"><i style="width: 10.612244897959183%"></i></span
+                        ><span class="bv">$416</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Consumables</span
+                        ><span class="bt"><i style="width: 3.150510204081633%"></i></span
+                        ><span class="bv">$123.5</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============ PAGE: LOG IN  (#login) ============ (this one really works: js/auth.js) -->
+    <main id="login" class="view pad">
+      <div class="narrow">
+        <h2>Log in</h2>
+        <p id="role">Your email decides whether you sign in as admin or customer.</p>
+        <form id="signin" novalidate>
+          <label for="em">Email</label><input id="em" type="email" />
+          <div class="err" id="emErr" role="alert"></div>
+          <label for="pw">Password</label><input id="pw" type="password" />
+          <div class="err" id="pwErr" role="alert"></div>
+          <label for="cap">Security check</label>
+          <div class="cap">
+            <canvas
+              id="capc"
+              width="200"
+              height="62"
+              role="img"
+              aria-label="CAPTCHA image with 5 characters, capital letters and digits"
+            ></canvas
+            ><button type="button" class="btn ghost sm" id="capNew" aria-label="Get a new CAPTCHA code">
+              New code
+            </button>
+          </div>
+          <input
+            id="cap"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            maxlength="5"
+            placeholder="Type the 5 characters"
+            aria-describedby="capErr"
+          />
+          <div class="err" id="capErr" role="alert"></div>
+          <div class="hp" aria-hidden="true">
+            <label>Leave this empty<input id="hp" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <div class="err" id="lockMsg" role="alert"></div>
+          <button class="btn" id="loginBtn">Log in</button>
+          <div class="demo">
+            <button type="button" class="btn y" data-demo="admin">Demo admin login</button
+            ><button type="button" class="btn y" data-demo="customer">Demo customer login</button>
+          </div>
+        </form>
+        <p>
+          Demo admin: admin@stockpulse.com / Admin@123<br />Customer: any other email, with 8+ characters
+          including a letter and a number.<br />Type the characters in the image. After 5 wrong tries the form
+          locks for 30 seconds. This check runs in your browser, so it is a demo and not real protection.
+        </p>
+      </div>
+    </main>
+
+    <!-- ============ PAGE: ADMIN DASHBOARD  (#admin) ============
+     LOOK-ONLY: every screen is fixed sample content inside a <div class="pane">.
+     The sidebar links switch screens (js/router.js). Buttons, search and filters
+     are for the design only and have no code behind them. -->
+    <main id="admin" class="view">
+      <div class="ad">
+        <aside class="side">
+          <nav id="adnav" aria-label="Dashboard sections">
+            <a href="#admin/overview" data-view="overview"><span class="mono">01</span>Overview</a
+            ><a href="#admin/inventory" data-view="inventory"
+              ><span class="mono">02</span>Inventory<b class="cnt" title="5 items need attention">5</b></a
+            ><a href="#admin/movements" data-view="movements"><span class="mono">03</span>Movements</a
+            ><a href="#admin/sales" data-view="sales"
+              ><span class="mono">04</span>Customer orders<b class="cnt" title="2 orders to ship">2</b></a
+            ><a href="#admin/orders" data-view="orders"
+              ><span class="mono">05</span>Purchase orders<b class="cnt" title="2 open orders">2</b></a
+            ><a href="#admin/suppliers" data-view="suppliers"><span class="mono">06</span>Suppliers</a>
+          </nav>
+        </aside>
+        <section class="adm">
+          <div class="adtop">
+            <div>
+              <p class="mono" id="adS"></p>
+              <h2 id="adT"></h2>
+            </div>
+            <form id="gs" role="search">
+              <label class="sr" for="gq">Search inventory</label
+              ><input id="gq" type="search" placeholder="Search inventory…" autocomplete="off" />
+            </form>
+          </div>
+          <div id="adv">
+            <!-- Admin screen: overview -->
+            <div class="pane" data-pane="overview" data-title="Overview" data-sub="today" hidden>
+              <div class="qa">
+                <button class="btn y">+ Add item</button><button class="btn ghost">Receive stock</button
+                ><button class="btn ghost">Dispatch stock</button
+                ><button class="btn ghost">New purchase order</button>
+              </div>
+              <div class="kpis">
+                <button class="kpi" data-goto="inventory">
+                  <span class="mono">SKUs</span><strong>24</strong><small></small></button
+                ><button class="kpi" data-goto="inventory">
+                  <span class="mono">Units on hand</span><strong>2,369</strong><small></small></button
+                ><button class="kpi" data-goto="inventory">
+                  <span class="mono">Stock value</span><strong>$17.6K</strong><small>at cost</small></button
+                ><button class="kpi" data-goto="inventory">
+                  <span class="mono">Low stock</span><strong>4</strong
+                  ><small>at or below reorder point</small></button
+                ><button class="kpi" data-goto="inventory">
+                  <span class="mono">Out of stock</span><strong>1</strong><small>needs action</small></button
+                ><button class="kpi" data-goto="sales">
+                  <span class="mono">Orders to ship</span><strong>2</strong
+                  ><small>from customers</small></button
+                ><button class="kpi" data-goto="orders">
+                  <span class="mono">Open POs</span><strong>2</strong><small>1 overdue</small>
+                </button>
+              </div>
+              <div class="grid2 w">
+                <section class="cd" id="c-flow">
+                  <div class="ch">
+                    <h3>Units received and dispatched</h3>
+                    <span class="grow"></span>
+                    <div class="seg" role="group" aria-label="Date range">
+                      <button aria-pressed="false">7 days</button><button aria-pressed="true">14 days</button
+                      ><button aria-pressed="false">30 days</button>
+                    </div>
+                    <button class="btn ghost sm" aria-pressed="false">Show table</button>
+                  </div>
+                  <div class="lg">
+                    <span><i class="sw s1"></i>Received</span><span><i class="sw s2"></i>Dispatched</span>
+                  </div>
+                  <div class="plot" id="p-flow"></div>
+                </section>
+                <section class="cd">
+                  <div class="ch"><h3>Stock health</h3></div>
+                  <div class="seg3" role="img" aria-label="19 in stock, 4 low, 1 out of stock">
+                    <i class="ok" style="flex: 19"></i><i class="low" style="flex: 4"></i
+                    ><i class="out" style="flex: 1"></i>
+                  </div>
+                  <ul class="hl">
+                    <li>
+                      <span class="bd ok"><i aria-hidden="true">✓</i>In stock</span><b>19</b
+                      ><span class="mono">79.2%</span>
+                    </li>
+                    <li>
+                      <span class="bd low"><i aria-hidden="true">▲</i>Low stock</span><b>4</b
+                      ><span class="mono">16.7%</span>
+                    </li>
+                    <li>
+                      <span class="bd out"><i aria-hidden="true">✕</i>Out of stock</span><b>1</b
+                      ><span class="mono">4.2%</span>
+                    </li>
+                  </ul>
+                  <p class="mono" style="margin-top: 14px">Open orders cover 180 units</p>
+                </section>
+              </div>
+              <div class="grid2">
+                <section class="cd" id="c-cat">
+                  <div class="ch">
+                    <h3>Stock value by category</h3>
+                    <span class="grow"></span
+                    ><button class="btn ghost sm" aria-pressed="false">Show table</button>
+                  </div>
+                  <div id="p-cat">
+                    <div class="bars">
+                      <div class="br">
+                        <span class="bl2">Pallets &amp; racking</span
+                        ><span class="bt"><i style="width: 100%"></i></span><span class="bv">$5.7K</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Electronics</span
+                        ><span class="bt"><i style="width: 68.39872746553553%"></i></span
+                        ><span class="bv">$3.9K</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Equipment</span
+                        ><span class="bt"><i style="width: 62.30116648992576%"></i></span
+                        ><span class="bv">$3.5K</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Safety</span
+                        ><span class="bt"><i style="width: 37.24991162955107%"></i></span
+                        ><span class="bv">$2.1K</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Consumables</span
+                        ><span class="bt"><i style="width: 21.424531636620713%"></i></span
+                        ><span class="bv">$1.2K</span>
+                      </div>
+                      <div class="br">
+                        <span class="bl2">Packaging</span
+                        ><span class="bt"><i style="width: 20.858960763520678%"></i></span
+                        ><span class="bv">$1.2K</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section class="cd">
+                  <div class="ch">
+                    <h3>Zone utilisation</h3>
+                  </div>
+                  <div class="bars">
+                    <div class="br">
+                      <span class="bl2">A · Ambient racking</span
+                      ><span class="bt"><i style="width: 68.66666666666667%"></i></span
+                      ><span class="bv">69%</span>
+                    </div>
+                    <div class="br">
+                      <span class="bl2">B · Bulk floor</span
+                      ><span class="bt"><i style="width: 57.875%"></i></span><span class="bv">58%</span>
+                    </div>
+                    <div class="br">
+                      <span class="bl2">C · Small parts</span
+                      ><span class="bt"><i style="width: 75.14285714285714%"></i></span
+                      ><span class="bv">75%</span>
+                    </div>
+                    <div class="br">
+                      <span class="bl2">D · Dock and staging</span
+                      ><span class="bt"><i style="width: 50%"></i></span><span class="bv">50%</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="grid2 w">
+                <section class="cd">
+                  <div class="ch">
+                    <h3>Needs attention</h3>
+                    <span class="grow"></span>
+                  </div>
+                  <div class="scroll">
+                    <table class="tb">
+                      <thead>
+                        <tr>
+                          <th>Item</th>
+                          <th class="r">On hand</th>
+                          <th class="r">Reorder at</th>
+                          <th>Status</th>
+                          <th class="r">On order</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <button class="lnk">Void-fill paper 1000 sheets</button
+                            ><small>PKG-006 · Northline Packaging</small>
+                          </td>
+                          <td class="r">0</td>
+                          <td class="r">15</td>
+                          <td>
+                            <span class="bd out"><i aria-hidden="true">✕</i>Out of stock</span>
+                          </td>
+                          <td class="r">50</td>
+                          <td class="r"><button class="btn ghost sm">Reorder</button></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <button class="lnk">Pallet wrap 500mm roll</button
+                            ><small>PKG-003 · Northline Packaging</small>
+                          </td>
+                          <td class="r">8</td>
+                          <td class="r">20</td>
+                          <td>
+                            <span class="bd low"><i aria-hidden="true">▲</i>Low stock</span>
+                          </td>
+                          <td class="r">60</td>
+                          <td class="r"><button class="btn ghost sm">Reorder</button></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <button class="lnk">Safety boots size 42</button
+                            ><small>SAF-003 · BrightSafe Supply</small>
+                          </td>
+                          <td class="r">9</td>
+                          <td class="r">12</td>
+                          <td>
+                            <span class="bd low"><i aria-hidden="true">▲</i>Low stock</span>
+                          </td>
+                          <td class="r">0</td>
+                          <td class="r"><button class="btn ghost sm">Reorder</button></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <button class="lnk">Handheld terminal</button
+                            ><small>ELC-002 · ScanTech Systems</small>
+                          </td>
+                          <td class="r">3</td>
+                          <td class="r">4</td>
+                          <td>
+                            <span class="bd low"><i aria-hidden="true">▲</i>Low stock</span>
+                          </td>
+                          <td class="r">0</td>
+                          <td class="r"><button class="btn ghost sm">Reorder</button></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <button class="lnk">Stretch film hand roll</button
+                            ><small>CON-003 · Northline Packaging</small>
+                          </td>
+                          <td class="r">18</td>
+                          <td class="r">20</td>
+                          <td>
+                            <span class="bd low"><i aria-hidden="true">▲</i>Low stock</span>
+                          </td>
+                          <td class="r">0</td>
+                          <td class="r"><button class="btn ghost sm">Reorder</button></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+                <section class="cd">
+                  <div class="ch">
+                    <h3>Recent activity</h3>
+                    <span class="grow"></span
+                    ><button class="btn ghost sm" data-goto="movements">All movements</button>
+                  </div>
+                  <ul class="act2">
+                    <li>
+                      <span class="mono">▼ Dispatched</span><b>−4</b> Zip ties 300 mm (bag of 100)<small
+                        >22 Dec, 14:54 · Ayesha K.</small
+                      >
+                    </li>
+                    <li>
+                      <span class="mono">▼ Dispatched</span><b>−1</b> Strapping tool<small
+                        >22 Dec, 14:51 · Dana W.</small
+                      >
+                    </li>
+                    <li>
+                      <span class="mono">▼ Dispatched</span><b>−5</b> Plastic pallet 1200x1000<small
+                        >22 Dec, 14:48 · Ayesha K.</small
+                      >
+                    </li>
+                    <li>
+                      <span class="mono">▼ Dispatched</span><b>−10</b> Cardboard carton 400x300<small
+                        >22 Dec, 14:35 · Ayesha K.</small
+                      >
+                    </li>
+                    <li>
+                      <span class="mono">▼ Dispatched</span><b>−1</b> Marker pens (box of 12)<small
+                        >22 Dec, 14:32 · Ayesha K.</small
+                      >
+                    </li>
+                    <li>
+                      <span class="mono">▼ Dispatched</span><b>−3</b> Hi-vis vest<small
+                        >22 Dec, 14:31 · Dana W.</small
+                      >
+                    </li>
+                    <li>
+                      <span class="mono">▲ Received</span><b>+28</b> Bubble wrap 50 m roll<small
+                        >22 Dec, 14:25 · Marco R.</small
+                      >
+                    </li>
+                    <li>
+                      <span class="mono">▼ Dispatched</span><b>−1</b> Label printer<small
+                        >22 Dec, 14:14 · Ayesha K.</small
+                      >
+                    </li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+            <!-- Admin screen: inventory -->
+            <div
+              class="pane"
+              data-pane="inventory"
+              data-title="Inventory"
+              data-sub="24 SKUs across 4 zones"
+              hidden
+            >
+              <div class="tools">
+                <div class="fl grow">
+                  <label class="sr" for="iq">Search inventory</label
+                  ><input
+                    id="iq"
+                    type="search"
+                    placeholder="Search SKU, item, bin, supplier"
+                    value=""
+                    autocomplete="off"
+                  />
+                </div>
+                <select aria-label="Category">
+                  <option value="">All categories</option>
+                  <option>Packaging</option>
+                  <option>Pallets &amp; racking</option>
+                  <option>Safety</option>
+                  <option>Equipment</option>
+                  <option>Electronics</option>
+                  <option>Consumables</option></select
+                ><select aria-label="Status">
+                  <option value="">All statuses</option>
+                  <option value="ok">In stock</option>
+                  <option value="low">Low stock</option>
+                  <option value="out">Out of stock</option></select
+                ><select aria-label="Zone">
+                  <option value="">All zones</option>
+                  <option value="A">Zone A</option>
+                  <option value="B">Zone B</option>
+                  <option value="C">Zone C</option>
+                  <option value="D">Zone D</option>
+                </select>
+              </div>
+              <div class="qa">
+                <button class="btn y">+ Add item</button><button class="btn ghost">Import CSV</button
+                ><button class="btn ghost">Export CSV</button
+                ><button class="btn ghost">Print labels (filtered)</button>
+              </div>
+              <div id="res" class="cd flush">
+                <div class="scroll">
+                  <table class="tb inv">
+                    <thead>
+                      <tr>
+                        <th><input type="checkbox" aria-label="Select all rows on this page" /></th>
+                        <th aria-sort="ascending">
+                          <button class="sortb">SKU<i aria-hidden="true"> ▲</i></button>
+                        </th>
+                        <th aria-sort="none">
+                          <button class="sortb">Item<i aria-hidden="true"></i></button>
+                        </th>
+                        <th aria-sort="none">
+                          <button class="sortb">Category<i aria-hidden="true"></i></button>
+                        </th>
+                        <th aria-sort="none">
+                          <button class="sortb">Bin<i aria-hidden="true"></i></button>
+                        </th>
+                        <th class="r" aria-sort="none">
+                          <button class="sortb">On hand<i aria-hidden="true"></i></button>
+                        </th>
+                        <th class="r" aria-sort="none">
+                          <button class="sortb">Reorder at<i aria-hidden="true"></i></button>
+                        </th>
+                        <th class="r" aria-sort="none">
+                          <button class="sortb">Unit cost<i aria-hidden="true"></i></button>
+                        </th>
+                        <th class="r" aria-sort="none">
+                          <button class="sortb">Value<i aria-hidden="true"></i></button>
+                        </th>
+                        <th aria-sort="none">
+                          <button class="sortb">Status<i aria-hidden="true"></i></button>
+                        </th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input type="checkbox" aria-label="Select CON-001" /></td>
+                        <td class="mono">CON-001</td>
+                        <td>
+                          <button class="lnk">Thermal label roll 100x150</button
+                          ><small>ScanTech Systems</small>
+                        </td>
+                        <td>Consumables</td>
+                        <td class="mono">C-04</td>
+                        <td class="r">260</td>
+                        <td class="r">100</td>
+                        <td class="r">$3.10</td>
+                        <td class="r">$806.00</td>
+                        <td>
+                          <span class="bd ok"><i aria-hidden="true">✓</i>In stock</span>
+                        </td>
+                        <td class="r nw">
+                          <button class="btn ghost sm">Move</button>
+                          <button class="btn ghost sm">Edit</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" aria-label="Select CON-002" /></td>
+                        <td class="mono">CON-002</td>
+                        <td>
+                          <button class="lnk">Zip ties 300 mm (bag of 100)</button
+                          ><small>BrightSafe Supply</small>
+                        </td>
+                        <td>Consumables</td>
+                        <td class="mono">C-06</td>
+                        <td class="r">75</td>
+                        <td class="r">40</td>
+                        <td class="r">$2.20</td>
+                        <td class="r">$165.00</td>
+                        <td>
+                          <span class="bd ok"><i aria-hidden="true">✓</i>In stock</span>
+                        </td>
+                        <td class="r nw">
+                          <button class="btn ghost sm">Move</button>
+                          <button class="btn ghost sm">Edit</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" aria-label="Select CON-003" /></td>
+                        <td class="mono">CON-003</td>
+                        <td>
+                          <button class="lnk">Stretch film hand roll</button
+                          ><small>Northline Packaging</small>
+                        </td>
+                        <td>Consumables</td>
+                        <td class="mono">C-06</td>
+                        <td class="r">18</td>
+                        <td class="r">20</td>
+                        <td class="r">$3.40</td>
+                        <td class="r">$61.20</td>
+                        <td>
+                          <span class="bd low"><i aria-hidden="true">▲</i>Low stock</span>
+                        </td>
+                        <td class="r nw">
+                          <button class="btn ghost sm">Move</button>
+                          <button class="btn ghost sm">Edit</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" aria-label="Select ELC-001" /></td>
+                        <td class="mono">ELC-001</td>
+                        <td><button class="lnk">Barcode scanner</button><small>ScanTech Systems</small></td>
+                        <td>Electronics</td>
+                        <td class="mono">C-02</td>
+                        <td class="r">15</td>
+                        <td class="r">8</td>
+                        <td class="r">$120.00</td>
+                        <td class="r">$1,800.00</td>
+                        <td>
+                          <span class="bd ok"><i aria-hidden="true">✓</i>In stock</span>
+                        </td>
+                        <td class="r nw">
+                          <button class="btn ghost sm">Move</button>
+                          <button class="btn ghost sm">Edit</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" aria-label="Select ELC-002" /></td>
+                        <td class="mono">ELC-002</td>
+                        <td><button class="lnk">Handheld terminal</button><small>ScanTech Systems</small></td>
+                        <td>Electronics</td>
+                        <td class="mono">C-05</td>
+                        <td class="r">3</td>
+                        <td class="r">4</td>
+                        <td class="r">$690.00</td>
+                        <td class="r">$2,070.00</td>
+                        <td>
+                          <span class="bd low"><i aria-hidden="true">▲</i>Low stock</span>
+                        </td>
+                        <td class="r nw">
+                          <button class="btn ghost sm">Move</button>
+                          <button class="btn ghost sm">Edit</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" aria-label="Select EQP-001" /></td>
+                        <td class="mono">EQP-001</td>
+                        <td>
+                          <button class="lnk">Manual pallet jack</button><small>Keystone Pallets</small>
+                        </td>
+                        <td>Equipment</td>
+                        <td class="mono">D-02</td>
+                        <td class="r">7</td>
+                        <td class="r">3</td>
+                        <td class="r">$240.00</td>
+                        <td class="r">$1,680.00</td>
+                        <td>
+                          <span class="bd ok"><i aria-hidden="true">✓</i>In stock</span>
+                        </td>
+                        <td class="r nw">
+                          <button class="btn ghost sm">Move</button>
+                          <button class="btn ghost sm">Edit</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" aria-label="Select EQP-002" /></td>
+                        <td class="mono">EQP-002</td>
+                        <td><button class="lnk">Strapping tool</button><small>Northline Packaging</small></td>
+                        <td>Equipment</td>
+                        <td class="mono">D-03</td>
+                        <td class="r">11</td>
+                        <td class="r">5</td>
+                        <td class="r">$55.00</td>
+                        <td class="r">$605.00</td>
+                        <td>
+                          <span class="bd ok"><i aria-hidden="true">✓</i>In stock</span>
+                        </td>
+                        <td class="r nw">
+                          <button class="btn ghost sm">Move</button>
+                          <button class="btn ghost sm">Edit</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" aria-label="Select PAL-001" /></td>
+                        <td class="mono">PAL-001</td>
+                        <td><button class="lnk">Euro pallet EPAL</button><small>Keystone Pallets</small></td>
+                        <td>Pallets &amp; racking</td>
+                        <td class="mono">B-01</td>
+                        <td class="r">310</td>
+                        <td class="r">120</td>
+                        <td class="r">$8.20</td>
+                        <td class="r">$2,542.00</td>
+                        <td>
+                          <span class="bd ok"><i aria-hidden="true">✓</i>In stock</span>
+                        </td>
+                        <td class="r nw">
+                          <button class="btn ghost sm">Move</button>
+                          <button class="btn ghost sm">Edit</button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="pg">
+                  <span class="mono">1–8 of 24</span
+                  ><span
+                    ><label class="sr" for="per-inv">Rows per page</label
+                    ><select id="per-inv">
+                      <option selected="">8</option>
+                      <option>25</option>
+                      <option>50</option>
+                    </select>
+                    <button class="btn ghost sm" disabled="">Previous</button>
+                    <button class="btn ghost sm">Next</button></span
+                  >
+                </div>
+                <p class="mono sumline">24 items · 2,369 units · $17,553.00 at cost</p>
+              </div>
+            </div>
+            <!-- Admin screen: movements -->
+            <div
+              class="pane"
+              data-pane="movements"
+              data-title="Movements"
+              data-sub="517 ledger entries"
+              hidden
+            >
+              <section class="cd">
+                <div class="ch"><h3>Record a movement</h3></div>
+                <form id="mvf" novalidate="" data-type="in">
+                  <fieldset class="seg2">
+                    <legend class="sr">Movement type</legend>
+                    <label><input type="radio" name="type" value="in" checked="" /><span>Receive</span></label
+                    ><label><input type="radio" name="type" value="out" /><span>Dispatch</span></label
+                    ><label><input type="radio" name="type" value="adj" /><span>Adjust</span></label
+                    ><label><input type="radio" name="type" value="xfer" /><span>Transfer</span></label>
+                  </fieldset>
+                  <div class="fl">
+                    <label for="f-item">Item</label
+                    ><input
+                      id="f-item"
+                      name="item"
+                      list="dlItems"
+                      autocomplete="off"
+                      placeholder="Type a SKU or item name"
+                      aria-describedby="e-item"
+                    /><small class="hint"
+                      ><span id="itemHint">Start typing, or scan a barcode into this field.</span></small
+                    ><span class="err" id="e-item" role="alert"></span>
+                  </div>
+                  <datalist id="dlItems">
+                    <option value="PKG-001 — Cardboard carton 400x300"></option>
+                    <option value="PKG-002 — Cardboard carton 600x400"></option>
+                    <option value="PKG-003 — Pallet wrap 500mm roll"></option>
+                    <option value="PKG-004 — Packing tape 48mm"></option>
+                    <option value="PKG-005 — Bubble wrap 50 m roll"></option>
+                    <option value="PKG-006 — Void-fill paper 1000 sheets"></option>
+                    <option value="PAL-001 — Euro pallet EPAL"></option>
+                    <option value="PAL-002 — Plastic pallet 1200x1000"></option>
+                    <option value="PAL-003 — Pallet collar"></option>
+                    <option value="PAL-004 — Rack beam 2700 mm"></option>
+                    <option value="SAF-001 — Safety gloves (pair)"></option>
+                    <option value="SAF-002 — Hi-vis vest"></option>
+                    <option value="SAF-003 — Safety boots size 42"></option>
+                    <option value="SAF-004 — Hard hat"></option>
+                    <option value="SAF-005 — First-aid kit"></option>
+                    <option value="EQP-001 — Manual pallet jack"></option>
+                    <option value="EQP-002 — Strapping tool"></option>
+                    <option value="EQP-003 — Label printer"></option>
+                    <option value="ELC-001 — Barcode scanner"></option>
+                    <option value="ELC-002 — Handheld terminal"></option>
+                    <option value="CON-001 — Thermal label roll 100x150"></option>
+                    <option value="CON-002 — Zip ties 300 mm (bag of 100)"></option>
+                    <option value="CON-003 — Stretch film hand roll"></option>
+                    <option value="CON-004 — Marker pens (box of 12)"></option>
+                  </datalist>
+                  <div class="nx">
+                    <div class="fl">
+                      <label for="f-qty"><span id="qtyL">Quantity received</span></label
+                      ><input
+                        id="f-qty"
+                        name="qty"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        aria-describedby="e-qty"
+                      /><span class="err" id="e-qty" role="alert"></span>
+                    </div>
+                  </div>
+                  <div class="ox">
+                    <div class="fl">
+                      <label for="f-to">Move to bin</label
+                      ><input
+                        id="f-to"
+                        name="to"
+                        value=""
+                        maxlength="8"
+                        autocomplete="off"
+                        style="text-transform: uppercase"
+                        placeholder="A-04-2"
+                        aria-describedby="e-to"
+                      /><small class="hint">All units of this SKU move to the new bin.</small
+                      ><span class="err" id="e-to" role="alert"></span>
+                    </div>
+                  </div>
+                  <div class="oa">
+                    <div class="fl">
+                      <label for="f-reason">Reason</label
+                      ><select id="f-reason" name="reason" aria-describedby="e-reason">
+                        <option value="">Choose a reason</option>
+                        <option value="Damaged">Damaged</option>
+                        <option value="Lost or missing">Lost or missing</option>
+                        <option value="Found stock">Found stock</option>
+                        <option value="Customer return">Customer return</option>
+                        <option value="Correction">Correction</option>
+                        <option value="Expired">Expired</option></select
+                      ><span class="err" id="e-reason" role="alert"></span>
+                    </div>
+                  </div>
+                  <div class="fl">
+                    <label for="f-note">Reference or note (optional)</label
+                    ><input
+                      id="f-note"
+                      name="note"
+                      value=""
+                      maxlength="80"
+                      autocomplete="off"
+                      aria-describedby="e-note"
+                    /><span class="err" id="e-note" role="alert"></span>
+                  </div>
+                  <div class="mvb"><button class="btn y">Record movement</button></div>
+                </form>
+              </section>
+              <section class="cd">
+                <div class="ch">
+                  <h3>Ledger</h3>
+                  <span class="grow"></span><button class="btn ghost sm">Export CSV</button>
+                </div>
+                <div class="tools tight">
+                  <input
+                    type="search"
+                    aria-label="Search ledger"
+                    placeholder="Search SKU, item, note"
+                    value=""
+                    autocomplete="off"
+                  /><select aria-label="Type">
+                    <option value="">All types</option>
+                    <option value="in">Received</option>
+                    <option value="out">Dispatched</option>
+                    <option value="adj">Adjusted</option>
+                    <option value="xfer">Transferred</option>
+                    <option value="count">Count</option></select
+                  ><select aria-label="Period">
+                    <option value="7">Last 7 days</option>
+                    <option value="30" selected="">Last 30 days</option>
+                    <option value="all">All time</option>
+                  </select>
+                </div>
+                <div>
+                  <div class="scroll">
+                    <table class="tb">
+                      <thead>
+                        <tr>
+                          <th>Time</th>
+                          <th>Type</th>
+                          <th>SKU</th>
+                          <th>Item</th>
+                          <th class="r">Qty</th>
+                          <th class="r">Balance</th>
+                          <th>Bin</th>
+                          <th>Note</th>
+                          <th>By</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="nw">22 Dec, 14:54</td>
+                          <td class="nw"><span class="mono">▼ Dispatched</span></td>
+                          <td class="mono">CON-002</td>
+                          <td>Zip ties 300 mm (bag of 100)</td>
+                          <td class="r"><b>−4</b></td>
+                          <td class="r">75</td>
+                          <td class="mono nw"></td>
+                          <td>Order SO-4281</td>
+                          <td>Ayesha K.</td>
+                        </tr>
+                        <tr>
+                          <td class="nw">22 Dec, 14:51</td>
+                          <td class="nw"><span class="mono">▼ Dispatched</span></td>
+                          <td class="mono">EQP-002</td>
+                          <td>Strapping tool</td>
+                          <td class="r"><b>−1</b></td>
+                          <td class="r">11</td>
+                          <td class="mono nw"></td>
+                          <td>Order SO-4899</td>
+                          <td>Dana W.</td>
+                        </tr>
+                        <tr>
+                          <td class="nw">22 Dec, 14:48</td>
+                          <td class="nw"><span class="mono">▼ Dispatched</span></td>
+                          <td class="mono">PAL-002</td>
+                          <td>Plastic pallet 1200x1000</td>
+                          <td class="r"><b>−5</b></td>
+                          <td class="r">90</td>
+                          <td class="mono nw"></td>
+                          <td>Order SO-4302</td>
+                          <td>Ayesha K.</td>
+                        </tr>
+                        <tr>
+                          <td class="nw">22 Dec, 14:35</td>
+                          <td class="nw"><span class="mono">▼ Dispatched</span></td>
+                          <td class="mono">PKG-001</td>
+                          <td>Cardboard carton 400x300</td>
+                          <td class="r"><b>−10</b></td>
+                          <td class="r">240</td>
+                          <td class="mono nw"></td>
+                          <td>Order SO-4137</td>
+                          <td>Ayesha K.</td>
+                        </tr>
+                        <tr>
+                          <td class="nw">22 Dec, 14:31</td>
+                          <td class="nw"><span class="mono">▼ Dispatched</span></td>
+                          <td class="mono">SAF-002</td>
+                          <td>Hi-vis vest</td>
+                          <td class="r"><b>−3</b></td>
+                          <td class="r">64</td>
+                          <td class="mono nw"></td>
+                          <td>Order SO-4886</td>
+                          <td>Dana W.</td>
+                        </tr>
+                        <tr>
+                          <td class="nw">22 Dec, 14:25</td>
+                          <td class="nw"><span class="mono">▲ Received</span></td>
+                          <td class="mono">PKG-005</td>
+                          <td>Bubble wrap 50 m roll</td>
+                          <td class="r"><b>+28</b></td>
+                          <td class="r">34</td>
+                          <td class="mono nw"></td>
+                          <td>Delivery DN-7435</td>
+                          <td>Marco R.</td>
+                        </tr>
+                        <tr>
+                          <td class="nw">22 Dec, 14:14</td>
+                          <td class="nw"><span class="mono">▼ Dispatched</span></td>
+                          <td class="mono">EQP-003</td>
+                          <td>Label printer</td>
+                          <td class="r"><b>−1</b></td>
+                          <td class="r">4</td>
+                          <td class="mono nw"></td>
+                          <td>Order SO-4328</td>
+                          <td>Ayesha K.</td>
+                        </tr>
+                        <tr>
+                          <td class="nw">22 Dec, 12:30</td>
+                          <td class="nw"><span class="mono">▼ Dispatched</span></td>
+                          <td class="mono">ELC-001</td>
+                          <td>Barcode scanner</td>
+                          <td class="r"><b>−2</b></td>
+                          <td class="r">15</td>
+                          <td class="mono nw"></td>
+                          <td>Order SO-4565</td>
+                          <td>Ayesha K.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="pg">
+                    <span class="mono">1–8 of 517</span
+                    ><span
+                      ><label class="sr" for="per-mv">Rows per page</label
+                      ><select id="per-mv">
+                        <option selected="">8</option>
+                        <option>25</option>
+                        <option>50</option>
+                      </select>
+                      <button class="btn ghost sm" disabled="">Previous</button>
+                      <button class="btn ghost sm">Next</button></span
+                    >
+                  </div>
+                </div>
+              </section>
+            </div>
+            <!-- Admin screen: sales -->
+            <div
+              class="pane"
+              data-pane="sales"
+              data-title="Customer orders"
+              data-sub="2 waiting to ship"
+              hidden
+            >
+              <div class="kpis">
+                <div class="kpi">
+                  <span class="mono">To ship</span><strong>2</strong><small>$197.20 waiting</small>
+                </div>
+                <div class="kpi">
+                  <span class="mono">Shipped, 30 days</span><strong>6</strong><small>$8,599.70</small>
+                </div>
+                <div class="kpi">
+                  <span class="mono">Customers</span><strong>3</strong><small>with at least one order</small>
+                </div>
+              </div>
+              <div class="tools">
+                <select aria-label="Status">
+                  <option value="">All statuses</option>
+                  <option>Placed</option>
+                  <option>Shipped</option>
+                  <option>Cancelled</option></select
+                ><span class="grow"></span><button class="btn ghost">Export CSV</button>
+              </div>
+              <div class="cd flush">
+                <div class="scroll">
+                  <table class="tb">
+                    <thead>
+                      <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Placed</th>
+                        <th>Items</th>
+                        <th class="r">Units</th>
+                        <th class="r">Total</th>
+                        <th>Status</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><button class="lnk mono">SO-5016</button></td>
+                        <td>demo.customer@example.com</td>
+                        <td class="nw">17 Dec</td>
+                        <td>Safety gloves (pair), Cardboard carton 400x300</td>
+                        <td class="r">14</td>
+                        <td class="r">$34.00</td>
+                        <td><span class="chip c-placed">Placed</span></td>
+                        <td class="r"><button class="btn ghost sm">Open</button></td>
+                      </tr>
+                      <tr>
+                        <td><button class="lnk mono">SO-5015</button></td>
+                        <td>acme.logistics@example.com</td>
+                        <td class="nw">14 Dec</td>
+                        <td>Cardboard carton 400x300, Euro pallet EPAL +1 more</td>
+                        <td class="r">28</td>
+                        <td class="r">$163.20</td>
+                        <td><span class="chip c-placed">Placed</span></td>
+                        <td class="r"><button class="btn ghost sm">Open</button></td>
+                      </tr>
+                      <tr>
+                        <td><button class="lnk mono">SO-5014</button></td>
+                        <td>demo.customer@example.com</td>
+                        <td class="nw">10 Dec</td>
+                        <td>Handheld terminal, Label printer</td>
+                        <td class="r">4</td>
+                        <td class="r">$2,860.00</td>
+                        <td><span class="chip c-shipped">Shipped</span></td>
+                        <td class="r"><button class="btn ghost sm">Open</button></td>
+                      </tr>
+                      <tr>
+                        <td><button class="lnk mono">SO-5013</button></td>
+                        <td>northgate.retail@example.com</td>
+                        <td class="nw">8 Dec</td>
+                        <td>Safety gloves (pair), Hard hat +1 more</td>
+                        <td class="r">99</td>
+                        <td class="r">$725.20</td>
+                        <td><span class="chip c-shipped">Shipped</span></td>
+                        <td class="r"><button class="btn ghost sm">Open</button></td>
+                      </tr>
+                      <tr>
+                        <td><button class="lnk mono">SO-5012</button></td>
+                        <td>acme.logistics@example.com</td>
+                        <td class="nw">4 Dec</td>
+                        <td>Pallet wrap 500mm roll, Euro pallet EPAL +1 more</td>
+                        <td class="r">113</td>
+                        <td class="r">$1,343.00</td>
+                        <td><span class="chip c-shipped">Shipped</span></td>
+                        <td class="r"><button class="btn ghost sm">Open</button></td>
+                      </tr>
+                      <tr>
+                        <td><button class="lnk mono">SO-5010</button></td>
+                        <td>demo.customer@example.com</td>
+                        <td class="nw">26 Nov</td>
+                        <td>Pallet wrap 500mm roll, Manual pallet jack</td>
+                        <td class="r">69</td>
+                        <td class="r">$1,006.00</td>
+                        <td><span class="chip c-shipped">Shipped</span></td>
+                        <td class="r"><button class="btn ghost sm">Open</button></td>
+                      </tr>
+                      <tr>
+                        <td><button class="lnk mono">SO-5009</button></td>
+                        <td>demo.customer@example.com</td>
+                        <td class="nw">23 Nov</td>
+                        <td>Marker pens (box of 12)</td>
+                        <td class="r">13</td>
+                        <td class="r">$123.50</td>
+                        <td><span class="chip c-shipped">Shipped</span></td>
+                        <td class="r"><button class="btn ghost sm">Open</button></td>
+                      </tr>
+                      <tr>
+                        <td><button class="lnk mono">SO-5007</button></td>
+                        <td>demo.customer@example.com</td>
+                        <td class="nw">17 Nov</td>
+                        <td>Zip ties 300 mm (bag of 100), Cardboard carton 600x400 +1 more</td>
+                        <td class="r">172</td>
+                        <td class="r">$587.00</td>
+                        <td><span class="chip c-cancelled">Cancelled</span></td>
+                        <td class="r"><button class="btn ghost sm">Open</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="pg">
+                  <span class="mono">1–8 of 16</span
+                  ><span
+                    ><label class="sr" for="per-so">Rows per page</label
+                    ><select id="per-so">
+                      <option selected="">8</option>
+                      <option>25</option>
+                      <option>50</option>
+                    </select>
+                    <button class="btn ghost sm" disabled="">Previous</button>
+                    <button class="btn ghost sm">Next</button></span
+                  >
+                </div>
+              </div>
+            </div>
+            <!-- Admin screen: orders -->
+            <div
+              class="pane"
+              data-pane="orders"
+              data-title="Purchase orders"
+              data-sub="2 open · 1 overdue"
+              hidden
+            >
+              <div class="kpis k3">
+                <div class="kpi"><span class="mono">Open orders</span><strong>2</strong></div>
+                <div class="kpi"><span class="mono">Value on order</span><strong>$1.9K</strong></div>
+                <div class="kpi"><span class="mono">Overdue</span><strong>1</strong></div>
+              </div>
+              <div class="tools">
+                <select aria-label="Status">
+                  <option value="">All statuses</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Ordered">Ordered</option>
+                  <option value="Partial">Partly received</option>
+                  <option value="Received">Received</option>
+                  <option value="Cancelled">Cancelled</option></select
+                ><span class="grow"></span><button class="btn ghost">Export CSV</button
+                ><button class="btn y">+ New purchase order</button>
+              </div>
+              <div class="cd flush">
+                <div class="scroll">
+                  <table class="tb">
+                    <thead>
+                      <tr>
+                        <th>Order</th>
+                        <th>Supplier</th>
+                        <th>Created</th>
+                        <th>Expected</th>
+                        <th class="r">Lines</th>
+                        <th class="r">Units</th>
+                        <th class="r">Value</th>
+                        <th>Status</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><button class="lnk mono">PO-1004</button></td>
+                        <td>Keystone Pallets</td>
+                        <td class="nw">7 Dec</td>
+                        <td class="nw">
+                          19 Dec <span class="bd low"><i aria-hidden="true">▲</i>Overdue</span>
+                        </td>
+                        <td class="r">1</td>
+                        <td class="r">30</td>
+                        <td class="r">$630.00</td>
+                        <td><span class="chip c-ordered">Ordered</span></td>
+                        <td class="r"><button class="btn ghost sm">Open</button></td>
+                      </tr>
+                      <tr>
+                        <td><button class="lnk mono">PO-1003</button></td>
+                        <td>ScanTech Systems</td>
+                        <td class="nw">2 Dec</td>
+                        <td class="nw">9 Dec</td>
+                        <td class="r">1</td>
+                        <td class="r">10</td>
+                        <td class="r">$1,200.00</td>
+                        <td><span class="chip c-received">Received</span></td>
+                        <td class="r"><button class="btn ghost sm">Open</button></td>
+                      </tr>
+                      <tr>
+                        <td><button class="lnk mono">PO-1002</button></td>
+                        <td>BrightSafe Supply</td>
+                        <td class="nw">21 Dec</td>
+                        <td class="nw">28 Dec</td>
+                        <td class="r">1</td>
+                        <td class="r">24</td>
+                        <td class="r">$1,008.00</td>
+                        <td><span class="chip c-draft">Draft</span></td>
+                        <td class="r"><button class="btn ghost sm">Open</button></td>
+                      </tr>
+                      <tr>
+                        <td><button class="lnk mono">PO-1001</button></td>
+                        <td>Northline Packaging</td>
+                        <td class="nw">16 Dec</td>
+                        <td class="nw">24 Dec</td>
+                        <td class="r">3</td>
+                        <td class="r">150</td>
+                        <td class="r">$1,234.00</td>
+                        <td><span class="chip c-ordered">Ordered</span></td>
+                        <td class="r"><button class="btn ghost sm">Open</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="pg">
+                  <span class="mono">1–4 of 4</span
+                  ><span
+                    ><label class="sr" for="per-po">Rows per page</label
+                    ><select id="per-po">
+                      <option selected="">10</option>
+                      <option>25</option>
+                      <option>50</option>
+                    </select>
+                    <button class="btn ghost sm" disabled="">Previous</button>
+                    <button class="btn ghost sm" disabled="">Next</button></span
+                  >
+                </div>
+              </div>
+            </div>
+            <!-- Admin screen: suppliers -->
+            <div class="pane" data-pane="suppliers" data-title="Suppliers" data-sub="4 suppliers" hidden>
+              <div class="tools">
+                <span class="grow"></span><button class="btn ghost">Export CSV</button
+                ><button class="btn y">+ Add supplier</button>
+              </div>
+              <div class="cd flush">
+                <div class="scroll">
+                  <table class="tb">
+                    <thead>
+                      <tr>
+                        <th>Supplier</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th class="r">Lead time</th>
+                        <th class="r">SKUs</th>
+                        <th class="r">Open orders</th>
+                        <th class="r">Received value</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><b>Northline Packaging</b><small>Maya Brooks</small></td>
+                        <td>
+                          <a class="u" href="mailto:orders@northline.example">orders@northline.example</a>
+                        </td>
+                        <td class="nw">+44 20 7946 0101</td>
+                        <td class="r">5 days</td>
+                        <td class="r">8</td>
+                        <td class="r">1</td>
+                        <td class="r">$0.00</td>
+                        <td class="r"><button class="btn ghost sm">Edit</button></td>
+                      </tr>
+                      <tr>
+                        <td><b>Keystone Pallets</b><small>Tom Hale</small></td>
+                        <td><a class="u" href="mailto:sales@keystone.example">sales@keystone.example</a></td>
+                        <td class="nw">+44 161 496 0202</td>
+                        <td class="r">7 days</td>
+                        <td class="r">5</td>
+                        <td class="r">1</td>
+                        <td class="r">$0.00</td>
+                        <td class="r"><button class="btn ghost sm">Edit</button></td>
+                      </tr>
+                      <tr>
+                        <td><b>BrightSafe Supply</b><small>Priya Nair</small></td>
+                        <td>
+                          <a class="u" href="mailto:hello@brightsafe.example">hello@brightsafe.example</a>
+                        </td>
+                        <td class="nw">+44 113 496 0303</td>
+                        <td class="r">4 days</td>
+                        <td class="r">7</td>
+                        <td class="r">0</td>
+                        <td class="r">$0.00</td>
+                        <td class="r"><button class="btn ghost sm">Edit</button></td>
+                      </tr>
+                      <tr>
+                        <td><b>ScanTech Systems</b><small>Jonas Weber</small></td>
+                        <td><a class="u" href="mailto:trade@scantech.example">trade@scantech.example</a></td>
+                        <td class="nw">+49 30 5557 0404</td>
+                        <td class="r">12 days</td>
+                        <td class="r">4</td>
+                        <td class="r">0</td>
+                        <td class="r">$1,200.00</td>
+                        <td class="r"><button class="btn ghost sm">Edit</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ============ PAGE: NEWSROOM  (#newsroom) ============ (cards come from js/articles.js) -->
+    <main id="newsroom" class="view pad">
+      <p class="mono">+ Newsroom</p>
+      <h2>Notes from the warehouse floor</h2>
+      <p style="max-width: 560px">
+        Practical writing on storage, stock counts, receiving and process from the StockPulse operations team.
+      </p>
+      <div class="grid3" id="allNews" style="margin-top: 32px"></div>
+    </main>
+
+    <!-- ============ PAGE: ARTICLE  (#news/<name>) ============ (filled in by js/newsroom.js) -->
+    <main id="article" class="view"></main>
+
+    <!-- ============ PAGE: 404 (shown for unknown addresses) ============ -->
+    <main id="nf" class="view pad" style="text-align: center">
+      <h1>404</h1>
+      <p>That page isn’t on any shelf.</p>
+      <a class="btn" href="#home">Back to home</a>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+      <div class="cols mono">
+        <div>
+          <p>Contact</p>
+          <h2 style="font-family: &quot;Instrument Sans&quot;; text-transform: none">Let’s get started</h2>
+          <a class="btn" href="#contact">Request a quote</a>
+        </div>
+        <div>
+          <p>Main</p>
+          <a href="#home">Home</a><a href="#services">Services</a><a href="#process">Process</a
+          ><a href="#facilities">Facilities</a><a href="#platform">Platform</a
+          ><a href="#newsroom">Newsroom</a>
+        </div>
+        <div>
+          <p>Support</p>
+          <a href="#404">404</a><a href="#login">Login</a>
+        </div>
+      </div>
+      <p class="mono">
+        © 2026 StockPulse. Photos from Unsplash: A Chosen Soul, Bernd Dittrich, Getty Images, Tim Schmidbauer.
+      </p>
+    </footer>
+    <!-- ============ SCRIPTS: order matters, see the top of js/main.js ============ -->
+    <script src="js/helpers.js"></script>
+    <script src="js/articles.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/newsroom.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/polish.js"></script>
+  </body>
+</html>
