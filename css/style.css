@@ -2036,9 +2036,6 @@ tbody tr:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 /* yellow quote buttons get an arrow that nudges forward */
 a.btn.y::after { content: " \2192"; display: inline-block; transition: transform 0.3s ease; }
 a.btn.y:hover::after { transform: translateX(5px); }
-/* logo opens up slightly on hover */
-.logo { transition: letter-spacing 0.4s ease; }
-.logo:hover { letter-spacing: 0.06em; }
 /* header gets a soft shadow once the page has been scrolled (class set in polish.js) */
 header { transition: transform 0.35s ease, box-shadow 0.4s ease; }
 header.lift { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); }
