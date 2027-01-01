@@ -645,16 +645,33 @@
         <p class="mono">+ Network map</p>
         <h2>Three sites, one network</h2>
         <div class="netmap">
-          <svg viewBox="0 0 800 420" role="img" aria-label="Map of the three sites and the road, rail and sea links between them">
-            <path class="sea" d="M560 0 H800 V420 H620 C590 340 640 300 600 230 C560 160 610 80 560 0Z" />
-            <path class="road" d="M240 260 C330 290 480 250 584 231" />
-            <path class="rail" d="M240 260 C300 180 340 130 416 101" />
-            <path class="rail" d="M416 101 C480 110 540 170 584 231" />
-            <path class="ship" d="M584 231 C660 250 720 300 780 380" />
+          <svg viewBox="0 0 800 460" role="img" aria-label="Map of the three sites with the road, rail and sea links between them">
+            <rect class="land" width="800" height="460" />
+            <path class="contour" d="M60 80 C90 30 190 30 230 80 C270 130 220 190 150 195 C80 200 30 140 60 80Z" />
+            <path class="contour" d="M95 95 C115 62 175 62 200 95 C225 128 195 160 150 163 C105 166 75 130 95 95Z" />
+            <path class="contour" d="M128 112 C140 96 168 96 178 112 C188 130 170 142 150 143 C130 144 118 128 128 112Z" />
+            <path class="contour" d="M40 370 C80 330 180 350 200 400 C215 440 120 465 70 450 C20 435 10 395 40 370Z" />
+            <path class="sea" d="M640 0 C610 60 650 110 620 170 C590 230 560 240 575 290 C590 340 560 400 590 460 H800 V0 Z" />
+            <path class="river" d="M150 150 C210 215 300 195 345 262 S470 335 588 324" />
+            <path class="minor" d="M0 200 L120 230 L238 283 M238 283 L200 460 M416 110 L330 70 L300 0 M562 262 L470 345 L430 460 M0 400 L110 330 L238 283" />
+            <path class="town" d="M198 262 C213 245 260 248 275 268 C288 288 262 308 235 306 C205 304 186 280 198 262Z" />
+            <path class="town" d="M534 240 C550 226 580 232 585 254 C589 274 572 290 553 286 C530 282 522 256 534 240Z" />
+            <path class="town" d="M392 98 C402 88 428 90 436 102 C442 114 428 126 412 126 C394 126 384 110 392 98Z" />
+            <circle class="dot" cx="470" cy="345" r="4" /><text class="lbl" x="480" y="349">EASTBROOK</text>
+            <circle class="dot" cx="330" cy="70" r="4" /><text class="lbl" x="340" y="74">NORTHFIELD</text>
+            <circle class="dot" cx="110" cy="330" r="4" /><text class="lbl" x="120" y="334">WESTMERE</text>
+            <path class="rail-c" d="M238 283 C290 200 340 140 416 110 C480 130 530 190 562 262" />
+            <path class="rail-d" d="M238 283 C290 200 340 140 416 110 C480 130 530 190 562 262" />
+            <path class="hwy-c" d="M238 283 C330 315 470 275 562 262" />
+            <path class="hwy" d="M238 283 C330 315 470 275 562 262" />
+            <path class="ship" d="M568 268 C650 290 720 340 780 420" />
+            <text class="lbl sealbl" x="712" y="90" text-anchor="middle">NORTHERN SEA</text>
+            <text class="lbl sealbl" x="700" y="438" text-anchor="middle">TO OVERSEAS PORTS</text>
+            <g transform="translate(48 410)"><circle class="cmp" r="18" /><path class="cmpn" d="M0 -12 L5 4 L0 1 L-5 4Z" /><text class="lbl" y="-24" text-anchor="middle">N</text></g>
           </svg>
-          <button class="pin p1 l" aria-label="Site 01, Inland hub">1<span class="tip"><b>Site 01 · Inland hub</b>9,500 pallet positions<br />Retail and e-commerce stock</span></button>
-          <button class="pin p2 r" aria-label="Site 02, Port-side site">2<span class="tip"><b>Site 02 · Port-side site</b>5,200 pallet positions<br />Imports and container unloading</span></button>
-          <button class="pin p3 low" aria-label="Site 03, Rail-linked cross-dock">3<span class="tip"><b>Site 03 · Rail-linked cross-dock</b>1,800 pallet positions<br />Fast transfers and consolidation</span></button>
+          <button class="pin p1" data-name="Inland hub" aria-label="Site 01, Inland hub">1<span class="tip"><b>Site 01 · Inland hub</b>9,500 pallet positions<br />Retail and e-commerce stock</span></button>
+          <button class="pin p2 r" data-name="Port-side site" aria-label="Site 02, Port-side site">2<span class="tip"><b>Site 02 · Port-side site</b>5,200 pallet positions<br />Imports and container unloading</span></button>
+          <button class="pin p3 low" data-name="Rail cross-dock" aria-label="Site 03, Rail-linked cross-dock">3<span class="tip"><b>Site 03 · Rail-linked cross-dock</b>1,800 pallet positions<br />Fast transfers and consolidation</span></button>
         </div>
         <p class="mono key"><span class="k-road">Road</span><span class="k-rail">Rail</span><span class="k-ship">Sea</span></p>
       </section>

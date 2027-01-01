@@ -2123,26 +2123,29 @@ header nav { align-items: center; }
 .calc input { padding: 0; border: 0; background: none; accent-color: var(--ink); height: 24px; }
 .est { margin: 6px 0 0; }
 .est strong { font-size: 1.7rem; font-weight: 500; }
-/* sites map */
-.netmap {
-  position: relative;
-  margin-top: 28px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--alt) linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 40px 40px;
-}
-.netmap svg { display: block; width: 100%; height: auto; border-radius: 10px; }
-.netmap .sea { fill: color-mix(in srgb, var(--s1) 18%, var(--alt)); }
-.netmap path { fill: none; stroke-width: 3; }
-.netmap .road { stroke: var(--ink); }
-.netmap .rail { stroke: var(--ink); stroke-dasharray: 10 8; }
-.netmap .ship { stroke: var(--s1); stroke-dasharray: 2 8; stroke-linecap: round; }
+/* sites map: an illustrated map drawn in SVG (land, sea, river, roads, rail) with a pin on each site */
+.netmap { position: relative; margin-top: 28px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.netmap svg { display: block; width: 100%; height: auto; }
+.netmap .land { fill: var(--alt); }
+.netmap .sea { fill: color-mix(in srgb, var(--s1) 22%, var(--alt)); stroke: var(--axis); stroke-width: 2; }
+.netmap .contour { fill: none; stroke: var(--axis); stroke-width: 1.5; opacity: 0.6; }
+.netmap .river { fill: none; stroke: color-mix(in srgb, var(--s1) 38%, var(--alt)); stroke-width: 6; stroke-linecap: round; }
+.netmap .minor { fill: none; stroke: var(--axis); stroke-width: 3; }
+.netmap .town { fill: var(--axis); opacity: 0.45; }
+.netmap .dot { fill: var(--ink2); }
+.netmap .lbl { font: 500 11px "DM Mono", monospace; letter-spacing: 0.14em; fill: var(--ink2); }
+.netmap .hwy-c { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.netmap .hwy { fill: none; stroke: var(--y); stroke-width: 5; stroke-linecap: round; }
+.netmap .rail-c { fill: none; stroke: var(--ink); stroke-width: 5; }
+.netmap .rail-d { fill: none; stroke: var(--alt); stroke-width: 2.5; stroke-dasharray: 8 8; }
+.netmap .ship { fill: none; stroke: var(--s1); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
+.netmap .cmp { fill: var(--card); stroke: var(--ink2); stroke-width: 1.5; }
+.netmap .cmpn { fill: var(--ink); }
 .pin {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border: 3px solid var(--ink);
   border-radius: 50%;
@@ -2153,9 +2156,9 @@ header nav { align-items: center; }
   transition: transform 0.3s ease;
 }
 .pin:hover, .pin:focus-visible, .pin.on { transform: translate(-50%, -50%) scale(1.2); }
-.p1 { left: 30%; top: 62%; }
-.p2 { left: 73%; top: 55%; }
-.p3 { left: 52%; top: 24%; }
+.p1 { left: 29.75%; top: 61.5%; }
+.p2 { left: 70.25%; top: 57%; }
+.p3 { left: 52%; top: 23.9%; }
 .pin .tip {
   position: absolute;
   left: 50%;
@@ -2177,12 +2180,30 @@ header nav { align-items: center; }
   transition: opacity 0.3s ease;
   z-index: 2;
 }
+.pin::after {
+  content: attr(data-name);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: 500 12px "DM Mono", monospace;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: var(--sh);
+}
+.pin.r::after { left: auto; right: calc(100% + 10px); }
+@media (max-width: 600px) { .pin::after { display: none; } }
 .pin .tip b { display: block; margin-bottom: 4px; font-weight: 600; }
 .pin:hover .tip, .pin:focus .tip, .pin.on .tip { opacity: 1; }
 .pin.low .tip { bottom: auto; top: calc(100% + 14px); }
 .pin.l .tip { left: -10px; transform: none; }
 .pin.r .tip { left: auto; right: -10px; transform: none; }
 .key { display: flex; gap: 22px; margin: 14px 0 0; color: var(--ink2); }
-.key span::before { content: ""; display: inline-block; width: 28px; margin-right: 8px; vertical-align: middle; border-top: 3px solid var(--ink); }
-.key .k-rail::before { border-top-style: dashed; }
-.key .k-ship::before { border-top: 3px dotted var(--s1); }
+.key span::before { content: ""; display: inline-block; width: 28px; margin-right: 8px; vertical-align: middle; border-top: 4px solid var(--y); box-shadow: 0 1px 0 var(--ink), 0 -1px 0 var(--ink); }
+.key .k-rail::before { border-top: 3px dashed var(--ink); box-shadow: none; }
+.key .k-ship::before { border-top: 3px dotted var(--s1); box-shadow: none; }
