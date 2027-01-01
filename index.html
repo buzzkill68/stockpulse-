@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>StockPulse: warehousing and inventory</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffdb5c'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='%23222'%3ES%3C/text%3E%3C/svg%3E" />
+    <script>
+      try { var t = localStorage.getItem("sp-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,7 +23,8 @@
       <a class="logo" href="#home">StockPulse</a
       ><button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
       <nav class="mono">
-        <a id="dash" href="#admin">Dashboard</a><a id="auth" href="#login">Log in</a
+        <button id="theme" aria-label="Switch between light and dark mode" title="Light / dark"></button
+        ><a id="dash" href="#admin">Dashboard</a><a id="auth" href="#login">Log in</a
         ><a class="quote" href="#contact">Request a quote</a>
       </nav>
     </header>
@@ -68,6 +72,14 @@
             </p>
           </div>
         </div>
+      </section>
+
+      <!-- Numbers strip: the figures count up when they scroll into view (js/polish.js) -->
+      <section class="pad numstrip">
+        <div><strong>3</strong><span class="mono">Sites</span></div>
+        <div><strong>16,500</strong><span class="mono">Pallet positions</span></div>
+        <div><strong>99.5%</strong><span class="mono">Count accuracy target</span></div>
+        <div><strong>24 h</strong><span class="mono">Dock to shelf</span></div>
       </section>
 
       <!-- What we do: short intro + three points -->
@@ -142,6 +154,24 @@
         </div>
       </section>
 
+      <!-- Track an order (demo): type SP-1042 ... SP-1046, data is in js/features.js -->
+      <section class="pad" id="track">
+        <p class="mono">+ Track an order</p>
+        <div class="head"><h2>Where is my order?</h2></div>
+        <form id="trackForm" class="trackform" novalidate>
+          <input id="trackId" placeholder="Order number, e.g. SP-1043" aria-label="Order number" />
+          <button class="btn y">Track order</button>
+        </form>
+        <p class="mono" id="trackMsg" role="status">Demo orders: SP-1042 to SP-1046</p>
+        <ol class="trk" id="trackSteps" hidden>
+          <li><b>Received</b><span class="mono">Step 1</span></li>
+          <li><b>Picked</b><span class="mono">Step 2</span></li>
+          <li><b>Packed</b><span class="mono">Step 3</span></li>
+          <li><b>Dispatched</b><span class="mono">Step 4</span></li>
+          <li><b>Delivered</b><span class="mono">Step 5</span></li>
+        </ol>
+      </section>
+
       <!-- Facilities teaser: three site cards linking to the Facilities page -->
       <section class="pad" id="h-facilities">
         <p class="mono">+ Facilities</p>
@@ -212,6 +242,15 @@
             aria-label="What do you need to store?"
             required
           />
+          <label class="calc"
+            ><span class="mono">Pallets <output id="palN">50</output></span
+            ><input type="range" id="pal" min="1" max="500" value="50"
+          /></label>
+          <label class="calc"
+            ><span class="mono">Days in storage <output id="dayN">30</output></span
+            ><input type="range" id="day" min="1" max="365" value="30"
+          /></label>
+          <p class="est mono">Estimated cost: <strong id="est"></strong> <small>(demo figures)</small></p>
           <button class="btn y">Request a quote</button>
           <p id="sent" role="status"></p>
         </form>
@@ -599,6 +638,25 @@
             and stock list work the same way.
           </h2>
         </div>
+      </section>
+
+      <!-- Network map: hover (or tap) a pin for the site details -->
+      <section class="pad pgw" id="map" style="padding-top: 0">
+        <p class="mono">+ Network map</p>
+        <h2>Three sites, one network</h2>
+        <div class="netmap">
+          <svg viewBox="0 0 800 420" role="img" aria-label="Map of the three sites and the road, rail and sea links between them">
+            <path class="sea" d="M560 0 H800 V420 H620 C590 340 640 300 600 230 C560 160 610 80 560 0Z" />
+            <path class="road" d="M240 260 C330 290 480 250 584 231" />
+            <path class="rail" d="M240 260 C300 180 340 130 416 101" />
+            <path class="rail" d="M416 101 C480 110 540 170 584 231" />
+            <path class="ship" d="M584 231 C660 250 720 300 780 380" />
+          </svg>
+          <button class="pin p1 l" aria-label="Site 01, Inland hub">1<span class="tip"><b>Site 01 · Inland hub</b>9,500 pallet positions<br />Retail and e-commerce stock</span></button>
+          <button class="pin p2 r" aria-label="Site 02, Port-side site">2<span class="tip"><b>Site 02 · Port-side site</b>5,200 pallet positions<br />Imports and container unloading</span></button>
+          <button class="pin p3 low" aria-label="Site 03, Rail-linked cross-dock">3<span class="tip"><b>Site 03 · Rail-linked cross-dock</b>1,800 pallet positions<br />Fast transfers and consolidation</span></button>
+        </div>
+        <p class="mono key"><span class="k-road">Road</span><span class="k-rail">Rail</span><span class="k-ship">Sea</span></p>
       </section>
 
       <section class="pad pgw" style="padding-top: 0">
@@ -2647,5 +2705,6 @@
     <script src="js/main.js"></script>
     <script src="js/effects.js"></script>
     <script src="js/polish.js"></script>
+    <script src="js/features.js"></script>
   </body>
 </html>

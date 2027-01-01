@@ -1,4 +1,4 @@
-/* polish.js - the numbers on the dashboard tiles count up every time they come into view */
+/* polish.js - the numbers on the dashboard tiles count up every time they come into view (dashboard tiles and the numbers strip) */
 const countUp = (el) => {
   const m = el.dataset.end.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);
   if (!m) return;
@@ -19,7 +19,7 @@ const seen = new IntersectionObserver((list) =>
     if (e.isIntersecting) countUp(e.target);
     else { e.target.dataset.run = ''; e.target.textContent = e.target.dataset.end; }
   }));
-document.querySelectorAll('.kpi strong').forEach((el) => {
+document.querySelectorAll('.kpi strong, .numstrip strong').forEach((el) => {
   el.dataset.end = el.textContent;
   seen.observe(el);
 });
