@@ -45,7 +45,27 @@ $('#cuTabs').onclick = (e) => {
 // "Request a quote" form on the home page: it only shows a message (nothing is sent)
 $('#quote').onsubmit = (e) => {
   e.preventDefault();
-  e.target.reset();
+  const form = e.target;
+  let ok = true;
+  form.querySelectorAll('input[required]').forEach((input) => {
+    const value = input.value.trim();
+    let msg = '';
+    if (!value) msg = input.type === 'email' ? 'Enter your email.' : 'This field is required.';
+    else if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) msg = 'Enter a valid email, such as name@example.com.';
+    let err = input.nextElementSibling;
+    if (!err || !err.classList.contains('ferr')) {
+      err = document.createElement('span');
+      err.className = 'err ferr';
+      err.setAttribute('role', 'alert');
+      input.after(err);
+      input.addEventListener('input', () => { err.textContent = ''; input.removeAttribute('aria-invalid'); });
+    }
+    err.textContent = msg;
+    input.toggleAttribute('aria-invalid', !!msg);
+    if (msg) ok = false;
+  });
+  if (!ok) { $('#sent').textContent = ''; form.querySelector('[aria-invalid]').focus(); return; }
+  form.reset();
   $('#sent').textContent = 'Demo only: nothing was sent.';
 };
 

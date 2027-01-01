@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body data-view="home">
+    <a class="skip" href="#home">Skip to content</a>
     <div id="prog" aria-hidden="true"></div>
     <!-- ============ HEADER: logo, burger button, links (always visible) ============ -->
     <header>
@@ -236,7 +237,7 @@
 
       <!-- Request-a-quote form (demo: nothing is sent) -->
       <section class="pad" id="contact">
-        <form id="quote" class="narrow">
+        <form id="quote" class="narrow" novalidate>
           <h2>Request a quote</h2>
           <input placeholder="Your name" aria-label="Your name" required /><input
             type="email"
@@ -428,6 +429,35 @@
             job and agreed before we start.
           </p>
         </div>
+      </section>
+
+      <section class="pad faq" aria-labelledby="faqH">
+        <p class="mono">+ Questions</p>
+        <h2 id="faqH">Common questions</h2>
+        <details>
+          <summary>How is my stock counted?</summary>
+          <p>Every pallet and bin is scanned in and out, so counts update as goods move. We aim for 99.5% count accuracy and check it with regular cycle counts.</p>
+        </details>
+        <details>
+          <summary>How fast is new stock available to sell?</summary>
+          <p>Our target is 24 hours from the dock to the shelf, booked in and visible in your portal.</p>
+        </details>
+        <details>
+          <summary>How does pricing work?</summary>
+          <p>Three parts: storage per pallet position or bin, a handling fee per pallet received and per order picked, and extras such as kitting, quoted per job before we start. Use the calculator in the quote form for a quick estimate.</p>
+        </details>
+        <details>
+          <summary>Can I see my stock online?</summary>
+          <p>Yes. The customer portal shows live counts and low-stock flags, lets you place orders, and keeps a record of every change.</p>
+        </details>
+        <details>
+          <summary>Do you handle returns?</summary>
+          <p>Yes. Returned items are inspected, then restocked, repaired or recycled, and the result is recorded against your stock.</p>
+        </details>
+        <details>
+          <summary>Which site will store my goods?</summary>
+          <p>It depends on what you sell. Retail and e-commerce stock usually goes to the inland hub, imports to the port-side site, and fast-moving transfers through the rail-linked cross-dock. See the map on the Facilities page.</p>
+        </details>
       </section>
 
       <div class="band">
@@ -2692,7 +2722,8 @@
     <main id="nf" class="view pad" style="text-align: center">
       <h1>404</h1>
       <p>That page isn’t on any shelf.</p>
-      <a class="btn" href="#home">Back to home</a>
+      <a class="btn y" href="#home">Back to home</a>
+      <p class="mono nfl"><a href="#services">Services</a><a href="#process">Process</a><a href="#facilities">Facilities</a><a href="#newsroom">Newsroom</a><a href="#platform">Customer portal</a></p>
     </main>
 
     <!-- ============ FOOTER ============ -->
@@ -2719,6 +2750,8 @@
       </p>
     </footer>
     <!-- ============ SCRIPTS: order matters, see the top of js/main.js ============ -->
+    <a id="sq" class="btn y" href="#contact">Get a quote</a>
+    <button id="totop" aria-label="Back to top" hidden>↑</button>
     <script src="js/helpers.js"></script>
     <script src="js/articles.js"></script>
     <script src="js/charts.js"></script>

@@ -1,5 +1,5 @@
 /* =============================================================================
-   features.js  -  light/dark button, order tracker, quote calculator, sites map
+   features.js  -  light/dark button, order tracker, quote calculator, sites map, portal search, back-to-top, skip link
    Everything is demo data in the browser: nothing is sent anywhere.
    ============================================================================= */
 (() => {
@@ -56,4 +56,40 @@
       pin.classList.toggle('on', !wasOpen);
     };
   });
+
+  /* ---- 5. Portal catalog search: type to filter the rows, or pick a category ---- */
+  const rows = $$('#cuRows tr');
+  const none = document.createElement('tr');
+  none.hidden = true;
+  none.innerHTML = '<td colspan="5">No items match your search.</td>';
+  $('#cuRows').append(none);
+  const filterRows = () => {
+    const text = $('#q').value.trim().toLowerCase(), cat = $('#pc').value;
+    let shown = 0;
+    rows.forEach((row) => {
+      const hit = row.cells[0].textContent.toLowerCase().includes(text) && (!cat || row.cells[1].textContent.trim() === cat);
+      row.hidden = !hit;
+      if (hit) shown++;
+    });
+    none.hidden = shown > 0;
+  };
+  $('#q').oninput = $('#pc').onchange = filterRows;
+
+  /* ---- 6. Back-to-top button, and a "Get a quote" button on phones ---- */
+  const toTop = $('#totop'), quoteBtn = $('#sq');
+  addEventListener('scroll', () => { toTop.hidden = scrollY < 700; }, { passive: true });
+  toTop.onclick = () => scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
+  new IntersectionObserver(([entry]) => quoteBtn.classList.toggle('gone', entry.isIntersecting)).observe($('#contact'));
+  quoteBtn.onclick = (e) => {
+    e.preventDefault();
+    if (location.hash === '#contact') $('#contact').scrollIntoView();   // already on that address: just scroll
+    else location.hash = 'contact';
+  };
+
+  /* ---- 7. "Skip to content": keyboard users jump straight to the page they are on ---- */
+  $('.skip').onclick = (e) => {
+    e.preventDefault();
+    const page = $$('main.view').find((main) => main.offsetParent);
+    if (page) { page.tabIndex = -1; page.focus(); page.scrollIntoView(); }
+  };
 })();
